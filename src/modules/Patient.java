@@ -41,7 +41,7 @@ public class Patient {
         return address;
     }
     
-    //Appointments,invoices,medical history to be added
+    
     
     
     

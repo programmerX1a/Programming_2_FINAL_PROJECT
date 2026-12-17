@@ -1,0 +1,6 @@
+username,password,role
+doctor,doctor123,DOCTOR
+admin,admin123,ADMIN
+receptionist,receptionist123,RECEPTIONIST
+accountant,accountant123,ACCOUNTANT
+pharmacist,pharmacist123,PHARMACIST

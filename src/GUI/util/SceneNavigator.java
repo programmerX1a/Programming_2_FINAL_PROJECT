@@ -19,8 +19,9 @@ import javafx.stage.Stage;
 /**
  *
  * @author PC
+ * @param <T>
  */
-public class SceneNavigator {
+public class SceneNavigator<T> {
  
     public static <T> T switchTo(Stage stage, String fxmlName) {
         try {
