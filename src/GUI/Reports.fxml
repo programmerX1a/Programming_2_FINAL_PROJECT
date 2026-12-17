@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="800.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GUI.ReportsController">
+   <children>
+      <BorderPane prefHeight="712.0" prefWidth="803.0">
+         <left>
+            <VBox alignment="TOP_CENTER" spacing="40.0" style="-fx-background-color: #153148;" BorderPane.alignment="CENTER">
+               <children>
+                  <Button id="overview" fx:id="overview4" mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Overview" textFill="WHITE" />
+                  <Button id="patients" fx:id="patients" mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Patients" textFill="WHITE" />
+                  <Button id="doctors" fx:id="doctors" mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Doctors" textFill="WHITE" />
+                  <Button id="appointments" fx:id="appointments" mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Appointments" textFill="WHITE" />
+                  <Button id="patients_queue" fx:id="patients_queue" mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Patients Queue" textFill="WHITE" />
+                  <Button id="consultations" fx:id="consultations" mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Consultations" textFill="WHITE" />
+                  <Button id="pharmacy" fx:id="pharmacy" mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Pharmacy" textFill="WHITE" />
+                  <Button id="billing" fx:id="billing" mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Billing" textFill="WHITE" />
+                  <Button id="reports" fx:id="reports" mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Reports" textFill="WHITE" />
+                  <Button id="users" fx:id="users" mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Users" textFill="WHITE" />
+                  <Pane maxHeight="1.7976931348623157E308" prefHeight="132.0" prefWidth="152.0" style="-fx-background-color: #193f5e;">
+                     <children>
+                        <Label fx:id="user_display" alignment="CENTER" layoutX="10.0" layoutY="14.0" prefHeight="42.0" prefWidth="132.0" textAlignment="CENTER" textFill="#f5f5f5" />
+                        <Label fx:id="role_display" alignment="CENTER" layoutX="10.0" layoutY="68.0" prefHeight="27.0" prefWidth="132.0" textAlignment="CENTER" textFill="#186aad" />
+                     </children>
+                  </Pane>
+               </children>
+            </VBox>
+         </left>
+      </BorderPane>
+   </children>
+</StackPane>

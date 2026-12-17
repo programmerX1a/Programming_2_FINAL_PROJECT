@@ -14,7 +14,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
-
+import GUI.*;
+import modules.Session;
 /**
  *
  * @author PC
@@ -23,7 +24,10 @@ public class Launcher extends Application {
     
     @Override
     public void start(Stage primaryStage) throws IOException {
-        SceneNavigator.switchTo(primaryStage, "Login");
+        LoginController controller=SceneNavigator.switchTo(primaryStage, "Login");
+        Session session=new Session();
+        session.logout();
+        controller.init(session);
         
     }
 

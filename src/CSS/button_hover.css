@@ -1,0 +1,7 @@
+.nav:hover {
+    -fx-background-color: #1b5689;
+
+}
+.nav {
+ -fx-background-color: transparent; 
+}
