@@ -1,0 +1,4 @@
+id,name,fee,department_id
+10,DR ahmed,101.0,1
+11,DR Mohammed,101.9,2
+12,Dr. Abdullah,1000.0,3

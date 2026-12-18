@@ -1,0 +1,1 @@
+token,appointment_id,priority,check_in_time

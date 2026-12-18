@@ -77,15 +77,14 @@ public class PatientsController implements Initializable {
     @FXML private Label role_display;
     private ObservableList<Patient> patients_array=FXCollections.observableArrayList(); 
     private Session session;
+    private PatientService patientService;
     public void init(Session session){
-        this.session=session;
-        user_display.setText(session.getUser().getName());
-        role_display.setText(session.getUser().getRole().getRole());
-        
-        
-        
-        
-    }
+            this.session=session;
+            user_display.setText(session.getUser().getName());
+            role_display.setText(session.getUser().getRole().getRole());
+            patientService = new PatientServiceProxy((PatientService)new PatientServiceImplementation(), session);  
+            patients_array.setAll(patientService.getAll());
+        }
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
@@ -97,9 +96,7 @@ public class PatientsController implements Initializable {
         address_col.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getAddress()));
         status_col.setCellValueFactory(c -> new SimpleStringProperty(Boolean.toString(c.getValue().getStatus())));   // placeholder for now 
         patients_list.setItems(patients_array);
-        ReaderAdapter readAdapter=new PatientAdapter();
-        ArrayList<Patient> patientz=readAdapter.getEntities("patients.txt");
-        patients_array.addAll(patientz);
+
         
         patients_list.getSelectionModel().selectedItemProperty().addListener((obs, old, p) -> {
             if (p!= null){
@@ -172,151 +169,99 @@ public class PatientsController implements Initializable {
         
     }
     public void add(ActionEvent e){
-        try{
-            session.can(Permissions.REGISTER_PATIENTS);
-            Integer id_,age_;
-            if(id.getText().isBlank())id_=null;
-            else id_=Integer.parseInt(id.getText());
-            
-            if(age.getText().isBlank())age_=null;
-            else age_=Integer.parseInt(age.getText());
-            
-            for(Patient pi:patients_array){
-                if(id_!=null&&pi.getID()==id_)
-                    throw new IllegalArgumentException("Duplicate IDs");
-            }
-            if(name.getText().isBlank()){
-                throw new IllegalArgumentException("Name Cannot be empty");
-            }
-            if( age_!=null&&(age_<12 || age_>100)){
-                throw new IllegalArgumentException("Invalid Age");
-                
-            }
-            Patient p = new PatientBuilder()                       
-                    .setID(id_)                     
-                    .setName(name.getText())
-                    .setStatus(true)
-                    .setPhone(phone.getText())
-                    .setAddress(address.getText())
-                    .setEmergencyContact(emergency_contact.getText())
-                    .setAge(age_).build();
-            patients_array.add(p);
-            WriterAdapter writeAdapter=new PatientWriteAdapter();
-            writeAdapter.writeEntities(new ArrayList<>(patients_array), "patients.txt");
-            error.setText("");
+    try{
+        Integer id_,age_;
+        if(id.getText().isBlank())id_=null;
+        else id_=Integer.parseInt(id.getText().trim());
+
+        if(age.getText().isBlank())age_=null;
+        else age_=Integer.parseInt(age.getText().trim());
+
+        if(name.getText().isBlank()){
+            throw new IllegalArgumentException("Name Cannot be empty");
         }
-        catch(NumberFormatException exc){
-            error.setText("Number fields cannot contain alphabets");
+        if(age_==null || age_<0 || age_>120){
+            throw new IllegalArgumentException("Invalid Age");
         }
-        catch(UnauthorizedAccessException | IllegalArgumentException exc){
-            error.setText(exc.getMessage());
-        }
-        
-        
-        
-        
+        Patient p = new PatientBuilder()
+                .setID(id_)
+                .setName(name.getText().trim())
+                .setStatus(true)
+                .setPhone(phone.getText().trim())
+                .setAddress(address.getText().trim())
+                .setEmergencyContact(emergency_contact.getText().trim())
+                .setAge(age_).build();
+
+        patientService.add(p);          // proxy: checks REGISTER_PATIENTS → real: duplicate check + save
+        patients_array.add(p);
+        error.setText("");
     }
+    catch(NumberFormatException exc){
+        error.setText("Number fields cannot contain alphabets");
+    }
+    catch(UnauthorizedAccessException | IllegalArgumentException | IllegalStateException exc){
+        error.setText(exc.getMessage());
+    }
+}
+
     public void remove(ActionEvent e){
         try{
-            session.can(Permissions.UPDATE_PATIENTS);
             Patient p=patients_list.getSelectionModel().getSelectedItem();
-            int index=patients_array.indexOf(p);
-            p.setActivity(false);
-            patients_array.set(index,p);
-            WriterAdapter writeAdapter=new PatientWriteAdapter();
-            writeAdapter.writeEntities(new ArrayList<>(patients_array), "patients.txt");
+            patientService.deactivate(p);   // proxy: checks UPDATE_PATIENTS → real: deactivate + save
+            patients_list.refresh();        // status column updates
             error.setText("");
-            
-            
-            
-            
-            
-            
         }
-        catch(UnauthorizedAccessException exc){
+        catch(UnauthorizedAccessException | IllegalArgumentException | IllegalStateException exc){
             error.setText(exc.getMessage());
         }
-        
-        
     }
+
     public void search(ActionEvent e){
-        try{
-            
-            String name_result=search_bar.getText();
-            if(name_result.isEmpty()){
-                patients_list.setItems(patients_array);
-            }
-            else{
-                ObservableList<Patient> results=FXCollections.observableArrayList();
-                for(Patient p:patients_array){
-                    if(p.getName().equals(name_result)){
-                        results.add(p);
-                    }
-                }
-                patients_list.setItems(results);
-                error.setText("");
-                
-            }
+        String name_result=search_bar.getText().trim();
+        if(name_result.isEmpty()){
+            patients_list.setItems(patients_array);
         }
-        catch(UnauthorizedAccessException  exc){
-            error.setText(exc.getMessage());
+        else{
+            patients_list.setItems(FXCollections.observableArrayList(patientService.search(name_result)));
         }
-        
-        
+        error.setText("");
     }
+
     public void update(ActionEvent e){
         try{
-            session.can(Permissions.UPDATE_PATIENTS);
             Integer id_,age_;
             if(id.getText().isBlank())id_=null;
-            else id_=Integer.parseInt(id.getText());
-            
+            else id_=Integer.parseInt(id.getText().trim());
+
             if(age.getText().isBlank())age_=null;
-            else age_=Integer.parseInt(age.getText());
-            
-            Patient p=patients_list.getSelectionModel().getSelectedItem();
-            for(Patient pi:patients_array){
-                if(id_!=null&&pi.getID()==id_ && pi!=p)
-                    throw new IllegalArgumentException("Duplicate IDs");
-            }
+            else age_=Integer.parseInt(age.getText().trim());
+
             if(name.getText().isBlank()){
                 throw new IllegalArgumentException("Name Cannot be empty");
             }
-            if(age_!=null&&age_<12 || age_>100){
+            if(age_==null || age_<0 || age_>120){
                 throw new IllegalArgumentException("Invalid Age");
-                
             }
-            if(!p.getStatus()){
-                throw new IllegalArgumentException("User is deactivated and cannot be updated");
-            }
-            
-            int index=patients_array.indexOf(p);
-            p = new PatientBuilder()                       
-                    .setID(id_)                     
-                    .setName(name.getText())
+            Patient old=patients_list.getSelectionModel().getSelectedItem();
+            Patient updated = new PatientBuilder()
+                    .setID(id_)
+                    .setName(name.getText().trim())
                     .setStatus(true)
-                    .setPhone(phone.getText())
-                    .setAddress(address.getText())
-                    .setEmergencyContact(emergency_contact.getText())
+                    .setPhone(phone.getText().trim())
+                    .setAddress(address.getText().trim())
+                    .setEmergencyContact(emergency_contact.getText().trim())
                     .setAge(age_).build();
-            patients_array.set(index, p);
-            WriterAdapter writeAdapter=new PatientWriteAdapter();
-            writeAdapter.writeEntities(new ArrayList<>(patients_array), "patients.txt");
+
+            patientService.update(old, updated);   // proxy: checks UPDATE_PATIENTS → real: deactivated/duplicate checks + save
+            patients_array.set(patients_array.indexOf(old), updated);
             error.setText("");
-            
-            
-            
-            
-            
         }
         catch(NumberFormatException exc){
             error.setText("Number fields cannot contain alphabets");
         }
-        catch(UnauthorizedAccessException | IllegalArgumentException | NullPointerException exc){
+        catch(UnauthorizedAccessException | IllegalArgumentException | IllegalStateException exc){
             error.setText(exc.getMessage());
         }
-        
-        
     }
     
 }
