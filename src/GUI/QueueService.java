@@ -15,5 +15,5 @@ public interface QueueService {
     QueueEntry callNext();
     void start(QueueEntry entry);
     void noShow(QueueEntry entry);
-    int completeFinished();                          // returns how many were completed
+    
 }

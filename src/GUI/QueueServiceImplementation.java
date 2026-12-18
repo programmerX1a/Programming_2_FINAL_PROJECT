@@ -9,13 +9,12 @@ import modules.*;
 
 public class QueueServiceImplementation implements QueueService {
     private static final String FILE = "queue.txt";
-    private static final int CONSULTATION_SECONDS = 5;
 
     private final AppointmentService appointments;
     private final PriorityQueue<QueueEntry> waiting =
             new PriorityQueue<>((a, b) -> a.getPriority().compareTo(b.getPriority()));
     private final ArrayList<QueueEntry> called = new ArrayList<>();
-    private final Map<Integer, LocalDateTime> startedAt = new HashMap<>();   // appointment id → start time
+
 
     public QueueServiceImplementation(AppointmentService appointments) {
         this.appointments = appointments;
@@ -93,7 +92,6 @@ public class QueueServiceImplementation implements QueueService {
     public void start(QueueEntry entry) {
         requireCalled(entry);
         appointments.start(entry.getAppointment());      // State: CHECKED_IN → IN_PROGRESS
-        startedAt.put(entry.getAppointment().getID(), LocalDateTime.now());
         called.remove(entry);
         save();
     }
@@ -105,23 +103,6 @@ public class QueueServiceImplementation implements QueueService {
         called.remove(entry);
         save();
     }
-
-    @Override
-    public int completeFinished() {
-        int count = 0;
-        LocalDateTime now = LocalDateTime.now();
-        for (Appointment a : getInProgress()) {
-            // started time if known; otherwise (e.g. after a restart) the scheduled time
-            LocalDateTime start = startedAt.getOrDefault(a.getID(), LocalDateTime.of(a.getDate(), a.getTime()));
-            if (!now.isBefore(start.plusSeconds(CONSULTATION_SECONDS))) {
-                appointments.complete(a);                // State: IN_PROGRESS → COMPLETED
-                startedAt.remove(a.getID());
-                count++;
-            }
-        }
-        return count;
-    }
-
     // ───── helpers ─────
 
     private void requireCalled(QueueEntry entry) {

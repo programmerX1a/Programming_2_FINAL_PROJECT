@@ -1,0 +1,2 @@
+id,name,unit_price,quantity
+1,Insulin,1.0,8

@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
 <StackPane prefHeight="800.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GUI.UsersController">
    <children>
@@ -13,7 +21,7 @@
          <left>
             <VBox alignment="TOP_CENTER" spacing="40.0" style="-fx-background-color: #153148;" BorderPane.alignment="CENTER">
                <children>
-                  <Button id="overview" fx:id="overview4" mnemonicParsing="false" onAction="#switch_overview" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Overview" textFill="WHITE" />
+                  <Button id="overview" fx:id="overview" mnemonicParsing="false" onAction="#switch_overview" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Overview" textFill="WHITE" />
                   <Button id="patients" fx:id="patients" mnemonicParsing="false" onAction="#switch_patients" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Patients" textFill="WHITE" />
                   <Button id="doctors" fx:id="doctors" mnemonicParsing="false" onAction="#switch_doctors" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Doctors" textFill="WHITE" />
                   <Button id="appointments" fx:id="appointments" mnemonicParsing="false" onAction="#switch_appointments" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Appointments" textFill="WHITE" />
@@ -33,6 +41,45 @@
                </children>
             </VBox>
          </left>
+
+         <center>
+            <VBox spacing="14.0" BorderPane.alignment="CENTER">
+               <padding><Insets bottom="20" left="24" right="24" top="20" /></padding>
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Label text="Users">
+                           <font><Font size="30.0" /></font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="error" textFill="RED" />
+                     </children>
+                  </HBox>
+
+                  <HBox alignment="CENTER_LEFT" spacing="8.0">
+                     <children>
+                        <TextField fx:id="username" prefWidth="180.0" promptText="Username" />
+                        <TextField fx:id="password" prefWidth="160.0" promptText="Password" />
+                        <ComboBox fx:id="role_box" prefWidth="160.0" promptText="Role" />
+                        <Button mnemonicParsing="false" onAction="#add" prefHeight="25.0" prefWidth="68.0" text="Add" />
+                        <Button mnemonicParsing="false" onAction="#update" prefHeight="25.0" prefWidth="69.0" text="Update" />
+                        <Button mnemonicParsing="false" onAction="#remove" prefHeight="25.0" prefWidth="81.0" text="Remove" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="search_bar" prefWidth="200.0" promptText="Search by name or role" />
+                     </children>
+                  </HBox>
+
+                  <TableView fx:id="users_list" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="name_col" text="Username" />
+                        <TableColumn fx:id="password_col" text="Password" />
+                        <TableColumn fx:id="role_col" text="Role" />
+                     </columns>
+                     <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+                  </TableView>
+               </children>
+            </VBox>
+         </center>
       </BorderPane>
    </children>
 </StackPane>

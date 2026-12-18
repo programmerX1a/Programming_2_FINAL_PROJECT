@@ -114,7 +114,7 @@
 
                         <VBox spacing="8.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label text="4. In progress (auto-completes after 5 sec)" style="-fx-font-weight: bold;" />
+                              <Label text="4. In progress " style="-fx-font-weight: bold;" />
                               <TableView fx:id="progress_list" VBox.vgrow="ALWAYS">
                                  <columns>
                                     <TableColumn fx:id="p_patient_col" text="Patient" />

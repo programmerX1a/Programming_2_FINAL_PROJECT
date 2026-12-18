@@ -1,0 +1,2 @@
+id,appointment_id,status
+1,10,DISPENSED

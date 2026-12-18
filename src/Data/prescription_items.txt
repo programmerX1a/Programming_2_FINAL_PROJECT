@@ -1,0 +1,2 @@
+prescription_id,medicine_id,quantity,dispensed,instructions
+1,1,1,1,1 tablet every day
