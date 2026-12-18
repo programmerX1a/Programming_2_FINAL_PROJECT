@@ -17,6 +17,34 @@
             <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/FileUtil/ReaderAdapter.java</file>
             <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/modules/User.java</file>
             <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/modules/Role.java</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/modules/Session.java</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/GUI/Dashboard.fxml</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/GUI/DashboardController.java</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/GUI/LoginAuthenticator.java</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/exception/LoginAuthenticationException.java</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/GUI/Patients.fxml</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/GUI/PatientsController.java</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/GUI/Users.fxml</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/GUI/UsersController.java</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/GUI/ConsultationsController.java</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/GUI/Consultations.fxml</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/GUI/PatientsQueue.fxml</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/GUI/PatientsQueueController.java</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/GUI/AppointmentsController.java</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/GUI/Appointments.fxml</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/GUI/Doctors.fxml</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/GUI/DoctorsController.java</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/GUI/Billing.fxml</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/GUI/BillingController.java</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/GUI/PharmacyController.java</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/GUI/Pharmacy.fxml</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/GUI/Reports.fxml</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/GUI/ReportsController.java</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/exception/UnauthorizedAccessException.java</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/Data/patients.txt</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/FileUtil/PatientAdapter.java</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/FileUtil/WriterAdapter.java</file>
+            <file>file:/C:/Users/PC/OneDrive/Documents/NetBeansProjects/Programming_2_FINAL_PROJECT/src/FileUtil/PatientWriteAdapter.java</file>
         </group>
     </open-files>
 </project-private>

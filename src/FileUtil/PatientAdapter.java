@@ -60,6 +60,7 @@ public class PatientAdapter implements ReaderAdapter{
        return null;
    }
    
+   
    public static void main(String args[]){
        ReaderAdapter adap=new PatientAdapter();
        ArrayList<Patient> patients=adap.getEntities("patients.txt");
