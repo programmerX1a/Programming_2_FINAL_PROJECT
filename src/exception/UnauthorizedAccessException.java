@@ -8,6 +8,9 @@ package exception;
  *
  * @author PC
  */
-public class UnauthorizedAcessException {
+public class UnauthorizedAccessException extends RuntimeException{
+    public UnauthorizedAccessException(String message){
+        super(message);
+    }
     
 }

@@ -2,10 +2,14 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
 <StackPane prefHeight="800.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GUI.PatientsController">
    <children>
@@ -13,25 +17,95 @@
          <left>
             <VBox alignment="TOP_CENTER" spacing="40.0" style="-fx-background-color: #153148;" BorderPane.alignment="CENTER">
                <children>
-                  <Button id="overview" fx:id="overview4" mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Overview" textFill="WHITE" />
-                  <Button id="patients" fx:id="patients" mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Patients" textFill="WHITE" />
-                  <Button id="doctors" fx:id="doctors" mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Doctors" textFill="WHITE" />
-                  <Button id="appointments" fx:id="appointments" mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Appointments" textFill="WHITE" />
-                  <Button id="patients_queue" fx:id="patients_queue" mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Patients Queue" textFill="WHITE" />
-                  <Button id="consultations" fx:id="consultations" mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Consultations" textFill="WHITE" />
-                  <Button id="pharmacy" fx:id="pharmacy" mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Pharmacy" textFill="WHITE" />
-                  <Button id="billing" fx:id="billing" mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Billing" textFill="WHITE" />
-                  <Button id="reports" fx:id="reports" mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Reports" textFill="WHITE" />
-                  <Button id="users" fx:id="users" mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Users" textFill="WHITE" />
+                  <Button id="overview" fx:id="overview" mnemonicParsing="false" onAction="#switch_overview" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Overview" textFill="WHITE" />
+                  <Button id="patients" fx:id="patients" mnemonicParsing="false" onAction="#switch_patients" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Patients" textFill="WHITE" />
+                  <Button id="doctors" fx:id="doctors" mnemonicParsing="false" onAction="#switch_doctors" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Doctors" textFill="WHITE" />
+                  <Button id="appointments" fx:id="appointments" mnemonicParsing="false" onAction="#switch_appointments" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Appointments" textFill="WHITE" />
+                  <Button id="patients_queue" fx:id="patients_queue" mnemonicParsing="false" onAction="#switch_patientsQueue" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Patients Queue" textFill="WHITE" />
+                  <Button id="consultations" fx:id="consultations" mnemonicParsing="false" onAction="#switch_consultations" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Consultations" textFill="WHITE" />
+                  <Button id="pharmacy" fx:id="pharmacy" mnemonicParsing="false" onAction="#switch_pharmacy" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Pharmacy" textFill="WHITE" />
+                  <Button id="billing" fx:id="billing" mnemonicParsing="false" onAction="#switch_billing" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Billing" textFill="WHITE" />
+                  <Button id="reports" fx:id="reports" mnemonicParsing="false" onAction="#switch_reports" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Reports" textFill="WHITE" />
+                  <Button id="users" fx:id="users" mnemonicParsing="false" onAction="#switch_users" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Users" textFill="WHITE" />
                   <Pane maxHeight="1.7976931348623157E308" prefHeight="132.0" prefWidth="152.0" style="-fx-background-color: #193f5e;">
                      <children>
                         <Label fx:id="user_display" alignment="CENTER" layoutX="10.0" layoutY="14.0" prefHeight="42.0" prefWidth="132.0" textAlignment="CENTER" textFill="#f5f5f5" />
                         <Label fx:id="role_display" alignment="CENTER" layoutX="10.0" layoutY="68.0" prefHeight="27.0" prefWidth="132.0" textAlignment="CENTER" textFill="#186aad" />
+                        <Button id="users" fx:id="logout" layoutX="24.0" layoutY="95.0" mnemonicParsing="false" onAction="#switch_login" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Logout" textFill="WHITE" />
                      </children>
                   </Pane>
                </children>
             </VBox>
          </left>
+         <center>
+            <Pane prefHeight="800.0" prefWidth="917.0" BorderPane.alignment="CENTER">
+               <children>
+                  <TableView fx:id="patients_list" layoutX="68.0" layoutY="291.0" prefHeight="481.0" prefWidth="789.0">
+                    <columns>
+                      <TableColumn fx:id="patient_id_col" prefWidth="117.0" text="Patient ID" />
+                      <TableColumn fx:id="patient_name_col" prefWidth="103.0" text="Patient Name" />
+                        <TableColumn fx:id="phone_col" minWidth="0.0" prefWidth="72.0" text="Phone" />
+                        <TableColumn fx:id="age_col" prefWidth="98.0" text="Age" />
+                        <TableColumn fx:id="emergency_contact_col" prefWidth="160.0" text="Emergency Contact" />
+                        <TableColumn fx:id="address_col" prefWidth="112.0" text="Address" />
+                        <TableColumn fx:id="status_col" prefWidth="126.0" text="Status" />
+                    </columns>
+                  </TableView>
+                  <Button layoutX="805.0" layoutY="199.0" mnemonicParsing="false" onAction="#search" text="Search" />
+                  <Label alignment="CENTER" contentDisplay="CENTER" layoutX="127.0" layoutY="14.0" prefHeight="107.0" prefWidth="406.0" text="Patients Info">
+                     <font>
+                        <Font size="43.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="search_bar" layoutX="656.0" layoutY="199.0" promptText="Search by name" />
+                  <TextField fx:id="age" layoutX="378.0" layoutY="210.0" promptText="Enter Age" />
+                  <Button layoutX="210.0" layoutY="252.0" mnemonicParsing="false" onAction="#add" prefHeight="25.0" prefWidth="120.0" text="Add" />
+                  <TextField fx:id="phone" layoutX="378.0" layoutY="120.0" promptText="Enter Phone" />
+                  <TextField fx:id="id" layoutX="121.0" layoutY="121.0" promptText="Enter ID" />
+                  <TextField fx:id="name" layoutX="121.0" layoutY="215.0" promptText="Enter Name" />
+                  <Label alignment="CENTER" contentDisplay="CENTER" layoutX="650.0" layoutY="133.0" prefHeight="78.0" prefWidth="181.0" text="Patient Search">
+                     <font>
+                        <Font size="22.0" />
+                     </font>
+                  </Label>
+                  <Button layoutX="340.0" layoutY="252.0" mnemonicParsing="false" onAction="#update" prefHeight="25.0" prefWidth="120.0" text="Update" />
+                  <Button layoutX="694.0" layoutY="239.0" mnemonicParsing="false" onAction="#remove" prefHeight="25.0" prefWidth="120.0" text="Deactivate" />
+                  <Label alignment="CENTER" layoutX="60.0" layoutY="118.0" prefHeight="27.0" prefWidth="61.0" text="ID">
+                     <font>
+                        <Font size="22.0" />
+                     </font>
+                  </Label>
+                  <Label alignment="CENTER" layoutX="302.0" layoutY="117.0" prefHeight="32.0" prefWidth="76.0" text="Phone">
+                     <font>
+                        <Font size="22.0" />
+                     </font>
+                  </Label>
+                  <Label alignment="CENTER" layoutX="60.0" layoutY="212.0" prefHeight="27.0" prefWidth="61.0" text="Name">
+                     <font>
+                        <Font size="22.0" />
+                     </font>
+                  </Label>
+                  <Label alignment="CENTER" layoutX="317.0" layoutY="207.0" prefHeight="27.0" prefWidth="61.0" text="Age">
+                     <font>
+                        <Font size="22.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="address" layoutX="121.0" layoutY="166.0" promptText="Enter Address" />
+                  <Label alignment="CENTER" layoutX="35.0" layoutY="163.0" prefHeight="32.0" prefWidth="86.0" text="Address">
+                     <font>
+                        <Font size="22.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="emergency_contact" layoutX="378.0" layoutY="167.0" promptText="Enter Emergency Contact" />
+                  <Label alignment="CENTER" layoutX="285.0" layoutY="164.0" prefHeight="36.0" prefWidth="93.0" text="Phone 2">
+                     <font>
+                        <Font size="22.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="error" alignment="CENTER" layoutX="637.0" layoutY="55.0" prefHeight="52.0" prefWidth="234.0" textFill="RED" />
+               </children>
+            </Pane>
+         </center>
       </BorderPane>
    </children>
 </StackPane>

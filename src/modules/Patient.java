@@ -13,17 +13,29 @@ public class Patient {
     private final int ID;
     private String name;
     private String phone;
-    private DateOfBirth birth;
+    private int age;
     private String address;
     private String emergencyContact;
+    private boolean active;
     private static int count=0;
-    public Patient(String name,String phone,DateOfBirth birth,String address,String emergencyContact){
+    public Patient(String name,String phone,int age,String address,String emergencyContact,boolean active){
         this.name=name;
         this.phone=phone;
-        this.birth=birth;
+        this.age=age;
         this.address=address;
         this.emergencyContact=emergencyContact;
         this.ID=count++;
+        this.active=active;
+    }
+    public Patient(int ID,String name,String phone,int age,String address,String emergencyContact,boolean active){
+        this.name=name;
+        this.phone=phone;
+        this.age=age;
+        this.address=address;
+        this.emergencyContact=emergencyContact;
+        this.ID=ID;
+        count++;
+        this.active=active;
     }
     public String getName(){
         return name;
@@ -34,11 +46,21 @@ public class Patient {
     public String getEmergencyContact(){
         return emergencyContact;
     }
-    public DateOfBirth getBirth(){
-        return birth;
+    public int getAge(){
+        return age;
     }
     public String getAddress(){
         return address;
+    }
+    public boolean getStatus(){
+        return active;
+    }
+    
+    public int getID(){
+        return ID;
+    }
+    public void setActivity(boolean flag){
+        this.active=flag;
     }
     
     

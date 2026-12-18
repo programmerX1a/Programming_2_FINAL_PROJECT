@@ -14,9 +14,11 @@ package modules;
 public class PatientBuilder {
     private String name;
     private String phone;
-    private DateOfBirth birth;
+    private int age;
     private String address;
     private String emergencyContact;
+    private Integer id;
+    private boolean status;
     public PatientBuilder(){
       
     }
@@ -33,33 +35,32 @@ public class PatientBuilder {
         this.emergencyContact= emergencyContact;
         return this;
     }
-    public PatientBuilder setBirth(DateOfBirth birth){
-        this.birth= birth;
+    public PatientBuilder setAge(int age){
+        this.age= age;
         return this;
     }
     public PatientBuilder setAddress(String address){
         this.address= address;
         return this;      
     }
-    public PatientBuilder setMonth(int month){
-        this.birth.setMonth(month);
+    public PatientBuilder setID(Integer id){
+        this.id=id;
         return this;
-        
     }
-    public PatientBuilder setYear(int year){
-        this.birth.setYear(year);
+    public PatientBuilder setStatus(boolean status){
+        this.status=status;
         return this;
-        
-    }
-    public PatientBuilder setDay(int day){
-        this.birth.setDay(day);
-        return this;
-        
     }
     
+    
     public Patient build(){
-        return new Patient(this.name,this.phone,this.birth,this.address,this.emergencyContact);
+        if(id==null)
+            return new Patient(this.name,this.phone,this.age,this.address,this.emergencyContact,this.status);
+        else
+            return new Patient(this.id,this.name,this.phone,this.age,this.address,this.emergencyContact,this.status);
+            
     }
+  
     
     
     

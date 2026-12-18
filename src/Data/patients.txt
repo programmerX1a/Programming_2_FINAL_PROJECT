@@ -1,0 +1,11 @@
+id,name,phone,age,emergency_contact,address,status
+0,A,092,9,0392,AIS,true
+1311,A1,092,91,0392,AIS1,true
+2,Abdullah,01113635588,20,,Ahmed basha tork,false
+131,A1,092,9,0392,AIS1,true
+1311,A1,092,9,0392,AIS1,true
+99,A1,092,99,0392,AIS1,true
+6,NN,,99,,,false
+7,NN,,99,,,false
+8,NN,,99,,,true
+60,A1,092,99,0392,AIS1,true
