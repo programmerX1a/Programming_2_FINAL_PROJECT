@@ -1,112 +1,163 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package GUI;
 
+import exception.UnauthorizedAccessException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.stage.Stage;
-import modules.Session;
+import modules.*;
 import programming_2_final_project.SceneNavigator;
 
-/**
- * FXML Controller class
- *
- * @author PC
- */
 public class UsersController implements Initializable {
 
-    /**
-     * Initializes the controller class.
-     */
-    @FXML private Button patients;
-    @FXML private Button appointments;
-    @FXML private Button patients_queue;
-    @FXML private Button consultations;
-    @FXML private Button pharmacy;
-    @FXML private Button billing;
-    @FXML private Button reports;
-    @FXML private Button users;
-    @FXML private Button doctors;
-
-    // user box at the bottom
+    // ───────────── sidebar ─────────────
+    @FXML private Button overview, patients, doctors, appointments, patients_queue,
+                         consultations, pharmacy, billing, reports, users, logout;
     @FXML private Label user_display;
     @FXML private Label role_display;
 
+    // ───────────── form + table ─────────────
+    @FXML private TextField username;
+    @FXML private TextField password;
+    @FXML private ComboBox<String> role_box;
+    @FXML private TextField search_bar;
+    @FXML private TableView<User> users_list;
+    @FXML private TableColumn<User, String> name_col;
+    @FXML private TableColumn<User, String> password_col;
+    @FXML private TableColumn<User, String> role_col;
+    @FXML private Label error;
+
+    private final ObservableList<User> users_array = FXCollections.observableArrayList();
     private Session session;
-    public void init(Session session){
-        this.session=session;
+    private UserService userService;
+
+    // ═════════════ setup ═════════════
+
+    public void init(Session session) {
+        this.session = session;
         user_display.setText(session.getUser().getName());
         role_display.setText(session.getUser().getRole().getRole());
-        
-        
+
+        try {
+            userService = new UserServiceProxy(new UserServiceImplementation(session), session);
+            users_array.setAll(userService.getAll());       // the proxy blocks non-admins here
+        } catch (UnauthorizedAccessException | IllegalStateException exc) {
+            error.setText(exc.getMessage());
+        }
     }
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        role_box.getItems().setAll(Role.NAMES);            // only the five roles can be chosen
+
+        name_col.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getName()));
+        password_col.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getPassword()));
+        role_col.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getRole().getRole()));
+        users_list.setItems(users_array);
+        users_list.setPlaceholder(new Label("No users to show"));
+
+        users_list.getSelectionModel().selectedItemProperty().addListener((obs, old, u) -> {
+            if (u != null) {
+                username.setText(u.getName());
+                password.setText(u.getPassword());
+                role_box.setValue(u.getRole().getRole());
+            }
+        });
+
+        search_bar.textProperty().addListener((obs, old, text) -> {
+            if (userService == null) return;
+            try {
+                if (text.isBlank()) users_list.setItems(users_array);
+                else users_list.setItems(FXCollections.observableArrayList(userService.search(text)));
+            } catch (UnauthorizedAccessException exc) {
+                error.setText(exc.getMessage());
+            }
+        });
     }
-    public void switch_login(ActionEvent e){
-        LoginController controller=SceneNavigator.switchTo((Stage) ((Node)e.getSource()).getScene().getWindow(), "Login");
+
+    // ═════════════ actions ═════════════
+
+    @FXML
+    private void add() {
+        try {
+            User u = userService.add(username.getText(), password.getText(), role_box.getValue());
+            users_array.add(u);
+            clearForm();
+            error.setText("User " + u.getName() + " added");
+        } catch (UnauthorizedAccessException | IllegalArgumentException | IllegalStateException exc) {
+            error.setText(exc.getMessage());
+        }
+    }
+
+    @FXML
+    private void update() {
+        try {
+            User u = users_list.getSelectionModel().getSelectedItem();
+            userService.update(u, username.getText(), password.getText(), role_box.getValue());
+            users_list.refresh();
+            error.setText("User " + u.getName() + " updated");
+        } catch (UnauthorizedAccessException | IllegalArgumentException | IllegalStateException exc) {
+            error.setText(exc.getMessage());
+        }
+    }
+
+    @FXML
+    private void remove() {
+        try {
+            User u = users_list.getSelectionModel().getSelectedItem();
+            if (u == null) throw new IllegalArgumentException("Select a user first");
+
+            Alert confirm = new Alert(Alert.AlertType.CONFIRMATION,
+                    "Remove user " + u.getName() + "?", ButtonType.YES, ButtonType.NO);
+            confirm.setHeaderText(null);
+            if (confirm.showAndWait().orElse(ButtonType.NO) != ButtonType.YES) return;
+
+            userService.remove(u);
+            users_array.remove(u);
+            clearForm();
+            error.setText("User removed");
+        } catch (UnauthorizedAccessException | IllegalArgumentException | IllegalStateException exc) {
+            error.setText(exc.getMessage());
+        }
+    }
+
+    // ═════════════ helpers ═════════════
+
+    private void clearForm() {
+        username.clear();
+        password.clear();
+        role_box.setValue(null);
+        users_list.getSelectionModel().clearSelection();
+    }
+
+    private Stage stageOf(ActionEvent e) {
+        return (Stage) ((Node) e.getSource()).getScene().getWindow();
+    }
+
+    // ═════════════ sidebar navigation ═════════════
+
+    @FXML public void switch_overview(ActionEvent e)      { DashboardController c = SceneNavigator.switchTo(stageOf(e), "Dashboard"); c.init(session); }
+    @FXML public void switch_patients(ActionEvent e)      { PatientsController c = SceneNavigator.switchTo(stageOf(e), "Patients"); c.init(session); }
+    @FXML public void switch_doctors(ActionEvent e)       { DoctorsController c = SceneNavigator.switchTo(stageOf(e), "Doctors"); c.init(session); }
+    @FXML public void switch_appointments(ActionEvent e)  { AppointmentsController c = SceneNavigator.switchTo(stageOf(e), "Appointments"); c.init(session); }
+    @FXML public void switch_patientsQueue(ActionEvent e) { PatientsQueueController c = SceneNavigator.switchTo(stageOf(e), "PatientsQueue"); c.init(session); }
+    @FXML public void switch_consultations(ActionEvent e) { ConsultationsController c = SceneNavigator.switchTo(stageOf(e), "Consultations"); c.init(session); }
+    @FXML public void switch_pharmacy(ActionEvent e)      { PharmacyController c = SceneNavigator.switchTo(stageOf(e), "Pharmacy"); c.init(session); }
+    @FXML public void switch_billing(ActionEvent e)       { BillingController c = SceneNavigator.switchTo(stageOf(e), "Billing"); c.init(session); }
+    @FXML public void switch_reports(ActionEvent e)       { ReportsController c = SceneNavigator.switchTo(stageOf(e), "Reports"); c.init(session); }
+    @FXML public void switch_users(ActionEvent e)         { UsersController c = SceneNavigator.switchTo(stageOf(e), "Users"); c.init(session); }
+
+    @FXML
+    public void switch_login(ActionEvent e) {
         session.logout();
-        controller.init(session);
-        
+        LoginController c = SceneNavigator.switchTo(stageOf(e), "Login");
+        c.init(session);
     }
-    public void switch_overview(ActionEvent e){
-        DashboardController controller=SceneNavigator.switchTo((Stage) ((Node)e.getSource()).getScene().getWindow(), "Dashboard");
-        controller.init(session);
-        
-    }
-    public void switch_patientsQueue(ActionEvent e){
-        PatientsQueueController controller=SceneNavigator.switchTo((Stage) ((Node)e.getSource()).getScene().getWindow(), "PatientsQueue");
-        controller.init(session);
-        
-    }
-    public void switch_doctors(ActionEvent e){
-        DoctorsController controller=SceneNavigator.switchTo((Stage) ((Node)e.getSource()).getScene().getWindow(), "Doctors");
-        controller.init(session);
-        
-    }
-    public void switch_appointments(ActionEvent e){
-        AppointmentsController controller=SceneNavigator.switchTo((Stage) ((Node)e.getSource()).getScene().getWindow(), "Appointments");
-        controller.init(session);
-        
-    }
-    public void switch_billing(ActionEvent e){
-        BillingController controller=SceneNavigator.switchTo((Stage) ((Node)e.getSource()).getScene().getWindow(), "Billing");
-        controller.init(session);
-        
-    }
-    public void switch_consultations(ActionEvent e){
-        ConsultationsController controller=SceneNavigator.switchTo((Stage) ((Node)e.getSource()).getScene().getWindow(), "Consultations");
-        controller.init(session);
-        
-    }
-    public void switch_users(ActionEvent e){
-        UsersController controller=SceneNavigator.switchTo((Stage) ((Node)e.getSource()).getScene().getWindow(), "Users");
-        controller.init(session);
-        
-    }
-    public void switch_reports(ActionEvent e){
-        ReportsController controller=SceneNavigator.switchTo((Stage) ((Node)e.getSource()).getScene().getWindow(), "Reports");
-        controller.init(session);
-        
-    }
-    public void switch_pharmacy(ActionEvent e){
-        PharmacyController controller=SceneNavigator.switchTo((Stage) ((Node)e.getSource()).getScene().getWindow(), "Pharmacy");
-        controller.init(session);
-        
-    }
-    public void switch_patients(ActionEvent e){
-        PatientsController controller=SceneNavigator.switchTo((Stage) ((Node)e.getSource()).getScene().getWindow(), "Patients");
-        controller.init(session);
-        
-    }
-    
 }

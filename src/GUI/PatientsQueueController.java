@@ -182,13 +182,11 @@ public class PatientsQueueController implements Initializable {
 
     private void refresh() {
         try {
-            int done = queueService.completeFinished();      // IN_PROGRESS → COMPLETED after 30 min
             checkin_list.getItems().setAll(queueService.getCheckInCandidates());
             queue_list.getItems().setAll(queueService.getWaiting());
             called_list.getItems().setAll(queueService.getCalled());
             progress_list.getItems().setAll(queueService.getInProgress());
-            if (done > 0) error.setText(done + " consultation(s) completed");
-        } catch (IllegalStateException exc) {               // e.g. saving failed
+        } catch (IllegalStateException exc) {
             error.setText(exc.getMessage());
         }
     }

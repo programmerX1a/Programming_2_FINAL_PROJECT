@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
 
 <StackPane prefHeight="800.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GUI.ConsultationsController">
    <children>
@@ -13,7 +11,7 @@
          <left>
             <VBox alignment="TOP_CENTER" spacing="40.0" style="-fx-background-color: #153148;" BorderPane.alignment="CENTER">
                <children>
-                  <Button id="overview" fx:id="overview4" mnemonicParsing="false" onAction="#switch_overview" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Overview" textFill="WHITE" />
+                  <Button id="overview" fx:id="overview" mnemonicParsing="false" onAction="#switch_overview" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Overview" textFill="WHITE" />
                   <Button id="patients" fx:id="patients" mnemonicParsing="false" onAction="#switch_patients" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Patients" textFill="WHITE" />
                   <Button id="doctors" fx:id="doctors" mnemonicParsing="false" onAction="#switch_doctors" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Doctors" textFill="WHITE" />
                   <Button id="appointments" fx:id="appointments" mnemonicParsing="false" onAction="#switch_appointments" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Appointments" textFill="WHITE" />
@@ -33,6 +31,71 @@
                </children>
             </VBox>
          </left>
+
+         <center>
+            <VBox spacing="14.0" BorderPane.alignment="CENTER">
+               <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Label text="Consultations">
+                           <font><Font size="30.0" /></font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="error" textFill="RED" />
+                     </children>
+                  </HBox>
+
+                  <HBox spacing="24.0" VBox.vgrow="ALWAYS">
+                     <children>
+
+                        <!-- left: choose the visit -->
+                        <VBox spacing="8.0" prefWidth="300.0">
+                           <children>
+                              <Label text="1. Patient" style="-fx-font-weight: bold;" />
+                              <ComboBox fx:id="patient_box" maxWidth="Infinity" promptText="Patients in consultation" />
+                              <Label text="2. Doctor" style="-fx-font-weight: bold;" />
+                              <ComboBox fx:id="doctor_box" maxWidth="Infinity" promptText="Choose a doctor" />
+                              <Label text="3. In-progress appointment" style="-fx-font-weight: bold;" />
+                              <ListView fx:id="appointment_list" VBox.vgrow="ALWAYS" />
+                           </children>
+                        </VBox>
+
+                        <!-- right: prescription -->
+                        <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="4. Prescription" style="-fx-font-weight: bold;" />
+                              <HBox spacing="8.0" alignment="CENTER_LEFT">
+                                 <children>
+                                    <ComboBox fx:id="medicine_box" prefWidth="200.0" promptText="Medicine" />
+                                    <TextField fx:id="quantity_field" prefWidth="80.0" promptText="Qty" />
+                                    <TextField fx:id="instructions_field" HBox.hgrow="ALWAYS" promptText="Instructions (e.g. 1 tablet every 8 hours)" />
+                                    <Button fx:id="add_item_btn" mnemonicParsing="false" onAction="#addItem" text="Add item" />
+                                 </children>
+                              </HBox>
+                              <TableView fx:id="items_table" VBox.vgrow="ALWAYS">
+                                 <columns>
+                                    <TableColumn fx:id="item_medicine_col" text="Medicine" />
+                                    <TableColumn fx:id="item_quantity_col" text="Quantity" />
+                                    <TableColumn fx:id="item_instructions_col" text="Instructions" />
+                                 </columns>
+                                 <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+                              </TableView>
+                              <HBox spacing="8.0">
+                                 <children>
+                                    <Button fx:id="remove_item_btn" mnemonicParsing="false" onAction="#removeItem" text="Remove item" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Button fx:id="complete_btn" mnemonicParsing="false" onAction="#complete" text="Create prescription &amp; complete" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </center>
       </BorderPane>
    </children>
 </StackPane>

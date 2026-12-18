@@ -23,7 +23,6 @@ public class QueueServiceProxy implements QueueService {
     @Override public ArrayList<QueueEntry> getWaiting()            { return real.getWaiting(); }
     @Override public ArrayList<QueueEntry> getCalled()             { return real.getCalled(); }
     @Override public ArrayList<Appointment> getInProgress()        { return real.getInProgress(); }
-    @Override public int completeFinished()                        { return real.completeFinished(); }  // automatic
 
     @Override
     public QueueEntry checkIn(Appointment a, Priority p) {
