@@ -38,13 +38,13 @@ public class UserAdapter implements ReaderAdapter{
                     users.add(new User(username, new Role(new Permissions[]{
                         Permissions.MANAGE_USERS, Permissions.MANAGE_DEPARTMENTS, Permissions.MANAGE_DOCTORS,
                         Permissions.MANAGE_STAFF, Permissions.MANAGE_PERMISSIONS, Permissions.MANAGE_CONFIGURATIONS,
-                        Permissions.MANAGE_REPORTS
+                        Permissions.MANAGE_REPORTS,
                     },"ADMIN")));
                 }
                 else if (role.equals("RECEPTIONIST")) {
                     users.add(new User(username, new Role(new Permissions[]{
                         Permissions.REGISTER_PATIENTS, Permissions.UPDATE_PATIENTS,
-                        Permissions.MANAGE_APPOINTMENTS, Permissions.MANAGE_QUEUE
+                        Permissions.MANAGE_APPOINTMENTS, Permissions.MANAGE_QUEUE,Permissions.VIEW_PATIENTS
                     },"RECEPTIONIST")));
                 }
                 else if (role.equals("DOCTOR")) {

@@ -4,6 +4,8 @@
  */
 package modules;
 
+import exception.UnauthorizedAccessException;
+
 /**
  *
  * @author PC
@@ -24,7 +26,9 @@ public class Session {
     public User getUser(){
         return user;
     }
-    public boolean can(Permissions p){
-        return user.can(p);
+    public void can(Permissions p){
+        if(!user.can(p)){
+            throw new UnauthorizedAccessException("You cannot perform this action");
+        }
     }
 }
