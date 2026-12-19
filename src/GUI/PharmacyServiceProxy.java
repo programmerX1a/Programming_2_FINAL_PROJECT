@@ -17,37 +17,55 @@ public class PharmacyServiceProxy implements PharmacyService {
         session.can(p);
     }
 
-    @Override public ArrayList<Medicine> getMedicines()                { return real.getMedicines(); }
-    @Override public ArrayList<Medicine> searchMedicines(String text)  { return real.searchMedicines(text); }
-    @Override public ArrayList<Prescription> getPrescriptions()        { return real.getPrescriptions(); }
+    @Override
+    public ArrayList<Medicine> getMedicines() {
+        return real.getMedicines();
+    }
+
+    @Override
+    public ArrayList<Medicine> searchMedicines(String text) {
+        return real.searchMedicines(text);
+    }
+
+    @Override
+    public ArrayList<Prescription> getPrescriptions() {
+        return real.getPrescriptions();
+    }
 
     @Override
     public Medicine addMedicine(Integer id, String name, double price, int qty) {
         require(Permissions.MANAGE_INVENTORY);
-        return real.addMedicine(id, name, price, qty);
+        Medicine m = real.addMedicine(id, name, price, qty);
+        session.log("added medicine " + m.getName() + " (ID " + m.getID() + ", stock " + m.getQuantity() + ")");
+        return m;
     }
 
     @Override
     public void updateMedicine(Medicine m, Integer id, String name, double price, int qty) {
         require(Permissions.MANAGE_INVENTORY);
         real.updateMedicine(m, id, name, price, qty);
+        session.log("updated medicine " + m.getName() + " (ID " + m.getID() + ", stock " + m.getQuantity() + ")");
     }
 
     @Override
     public void removeMedicine(Medicine m) {
         require(Permissions.MANAGE_INVENTORY);
         real.removeMedicine(m);
+        session.log("removed medicine " + m.getName());
     }
 
     @Override
     public String dispense(Prescription p) {
         require(Permissions.DISPENSE_MEDICATION);
-        return real.dispense(p);
+        String summary = real.dispense(p);
+        session.log("dispensed prescription #" + p.getID() + " (" + p.getStatus() + ")");
+        return summary;
     }
 
     @Override
     public void reject(Prescription p) {
         require(Permissions.REVIEW_PRESCRIPTIONS);
         real.reject(p);
+        session.log("rejected prescription #" + p.getID());
     }
 }

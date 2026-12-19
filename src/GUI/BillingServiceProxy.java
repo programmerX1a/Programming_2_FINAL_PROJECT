@@ -43,12 +43,18 @@ public class BillingServiceProxy implements BillingService {
     public Invoice createInvoice(Appointment appointment, List<AdditionalCharge> extras,
                                  double discountPercent, double taxPercent) {
         session.can(Permissions.GENERATE_INVOICES);
-        return real.createInvoice(appointment, extras, discountPercent, taxPercent);
+        Invoice invoice = real.createInvoice(appointment, extras, discountPercent, taxPercent);
+        session.log(String.format("generated invoice #%d (%.2f) for %s",
+                invoice.getID(), invoice.getFinalTotal(), appointment.getPatient().getName()));
+        return invoice;
     }
 
     @Override
     public double pay(Invoice invoice, double amount) {
         session.can(Permissions.RECORD_PAYMENTS);
-        return real.pay(invoice, amount);
+        double taken = real.pay(invoice, amount);
+        session.log(String.format("recorded payment of %.2f on invoice #%d (%s)",
+                taken, invoice.getID(), invoice.getStatus()));
+        return taken;
     }
 }

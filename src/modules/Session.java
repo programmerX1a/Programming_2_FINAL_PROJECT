@@ -5,6 +5,9 @@
 package modules;
 
 import exception.UnauthorizedAccessException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 /**
  *
@@ -16,8 +19,19 @@ public class Session {
         
       
     }
+    private final ArrayList<Log> logs = new ArrayList<>();
+
+    public void log(String description) {
+        String who = (getUser() == null) ? "system" : getUser().getName();
+        logs.add(new Log(who + ": " + description));
+    }
+
+    public List<Log> getLogs() {
+        return Collections.unmodifiableList(logs);
+    }
     public void login(User user){
         this.user=user;
+        
         
     }
     public void logout(){

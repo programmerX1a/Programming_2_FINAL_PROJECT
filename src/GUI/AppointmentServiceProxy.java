@@ -33,9 +33,10 @@ public class AppointmentServiceProxy implements AppointmentService {
     public void cancel(Appointment a) {
         require(Permissions.MANAGE_APPOINTMENTS);
         real.cancel(a);
+        session.log("cancelled appointment #" + a.getID());
     }
-    @Override public void checkIn(Appointment a)  { require(Permissions.MANAGE_APPOINTMENTS); real.checkIn(a); }
-    @Override public void start(Appointment a)    { require(Permissions.MANAGE_APPOINTMENTS); real.start(a); }
-    @Override public void noShow(Appointment a)   { require(Permissions.MANAGE_APPOINTMENTS); real.noShow(a); }
-    @Override public void complete(Appointment a) { require(Permissions.MANAGE_APPOINTMENTS); real.complete(a); }
+    @Override public void checkIn(Appointment a)  { require(Permissions.MANAGE_APPOINTMENTS); real.checkIn(a); session.log("booked appointment #" + a.getID() + " for " + a.getPatient().getName()); }
+    @Override public void start(Appointment a)    { require(Permissions.MANAGE_APPOINTMENTS); real.start(a); session.log(" appointment #" + a.getID()+" in progress");}
+    @Override public void noShow(Appointment a)   { require(Permissions.MANAGE_APPOINTMENTS); real.noShow(a); session.log("cancelled appointment #" + a.getID()+" client didnt show up");}
+    @Override public void complete(Appointment a) { require(Permissions.MANAGE_APPOINTMENTS); real.complete(a); session.log("completed appointment #" + a.getID());}
 }

@@ -130,7 +130,7 @@ public class DoctorsController implements Initializable {
             clearForm();
             error.setText("");
         } catch (NumberFormatException exc) {
-            error.setText("Fee must be a number");
+            error.setText("Enter numbers for fields that require numbers");
         } catch (UnauthorizedAccessException | IllegalArgumentException | IllegalStateException exc) {
             error.setText(exc.getMessage());
         }
@@ -149,7 +149,7 @@ public class DoctorsController implements Initializable {
             doctors_list.getSelectionModel().select(updated);
             error.setText("");
         } catch (NumberFormatException exc) {
-            error.setText("Fee must be a number");
+            error.setText("Enter numbers for fields that require numbers");
         } catch (UnauthorizedAccessException | IllegalArgumentException | IllegalStateException exc) {
             error.setText(exc.getMessage());
         }

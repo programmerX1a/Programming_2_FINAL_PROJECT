@@ -23,7 +23,7 @@ public class UserServiceProxy implements UserService {
     @Override public ArrayList<User> getAll()              { require(); return real.getAll(); }
     @Override public ArrayList<User> search(String text)   { require(); return real.search(text); }
 
-    @Override public User add(String n, String p, String r)             { require(); return real.add(n, p, r); }
-    @Override public void update(User u, String n, String p, String r)  { require(); real.update(u, n, p, r); }
-    @Override public void remove(User u)                                { require(); real.remove(u); }
+    @Override public User add(String n, String p, String r)             { require(); session.log("added user "+ n); return real.add(n, p, r); }
+    @Override public void update(User u, String n, String p, String r)  { require(); real.update(u, n, p, r); session.log("updated user "+ u.getName());}
+    @Override public void remove(User u)                                { require(); real.remove(u); session.log("removed user "+ u.getName()); }
 }
