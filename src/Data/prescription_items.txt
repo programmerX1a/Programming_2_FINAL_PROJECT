@@ -3,3 +3,4 @@ prescription_id,medicine_id,quantity,dispensed,instructions
 2,1,8,8,2 per day
 3,1,5,5,2 a day
 3,2,5,5,twice a week
+4,1,1,1,two per week

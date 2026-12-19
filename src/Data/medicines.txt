@@ -1,4 +1,4 @@
 id,name,unit_price,quantity
-1,Insulin,1.0,94
+1,Insulin,1.0,93
 2,Betacore,8.0,95
 3,Tusskan,5.0,99

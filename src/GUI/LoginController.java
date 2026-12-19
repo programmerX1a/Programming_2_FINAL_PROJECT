@@ -54,7 +54,7 @@ public class LoginController implements Initializable {
             
             controller.init(session);
             
-        } catch (FileNotFoundException | LoginAuthenticationException ex) {
+        } catch (LoginAuthenticationException ex) {
             error.setText(ex.getMessage());
         }
         

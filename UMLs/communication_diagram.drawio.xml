@@ -1,0 +1,613 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram id="comm" name="Communication Diagram">
+    <mxGraphModel dx="2946" dy="1619" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="o2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="PatientBuilder" vertex="1">
+          <mxGeometry height="40" width="112" x="98" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="o3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Patient" vertex="1">
+          <mxGeometry height="40" width="110" x="522.9" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="o4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="PatientsController" vertex="1">
+          <mxGeometry height="40" width="137" x="85.5" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="o5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="PatientServiceProxy" vertex="1">
+          <mxGeometry height="40" width="143" x="506.4" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="o6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="PatientServiceImplementation" vertex="1">
+          <mxGeometry height="40" width="200" x="930.3" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="o7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Session" vertex="1">
+          <mxGeometry height="40" width="110" x="522.9" y="328" as="geometry" />
+        </mxCell>
+        <mxCell id="o8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="WriterAdapter" vertex="1">
+          <mxGeometry height="40" width="110" x="975.3" y="328" as="geometry" />
+        </mxCell>
+        <mxCell id="o9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Writer" vertex="1">
+          <mxGeometry height="40" width="110" x="1304.1999999999998" y="328" as="geometry" />
+        </mxCell>
+        <mxCell id="o10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="AppointmentsController" vertex="1">
+          <mxGeometry height="40" width="162" x="73" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="o11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="AppointmentServiceProxy" vertex="1">
+          <mxGeometry height="40" width="168" x="493.9" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="o12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="AppointmentServiceImplementation" vertex="1">
+          <mxGeometry height="40" width="225" x="917.8" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="o13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Appointment" vertex="1">
+          <mxGeometry height="40" width="110" x="1304.1999999999998" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="o14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="AppointmentState" vertex="1">
+          <mxGeometry height="40" width="124" x="1569.2999999999997" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="o15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="AppointmentFormMediator" vertex="1">
+          <mxGeometry height="40" width="168" x="70" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="l16" edge="1" parent="1" source="o2" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m17" connectable="0" parent="l16" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="build()" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-32" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l18" edge="1" parent="1" source="o3" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m19" connectable="0" parent="l18" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="new Patient(…)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l20" edge="1" parent="1" source="o4" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m21" connectable="0" parent="l20" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="add(p)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l22" edge="1" parent="1" source="o5" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m23" connectable="0" parent="l22" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="can(REGISTER_PATIENTS)&lt;br&gt;log(description)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="79.3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l24" edge="1" parent="1" source="o6" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m25" connectable="0" parent="l24" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="add(p)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l26" edge="1" parent="1" source="o6" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m27" connectable="0" parent="l26" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="writeEntities(patients, FILE)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="101.3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l28" edge="1" parent="1" source="o8" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m29" connectable="0" parent="l28" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="write(info, file)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l30" edge="1" parent="1" source="o10" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m31" connectable="0" parent="l30" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="dateChanged()&lt;br&gt;refreshSlots()" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-54.1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l32" edge="1" parent="1" source="o15" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o11">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="577.9" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m33" connectable="0" parent="l32" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="getFreeSlots(doctor, date)" vertex="1">
+          <mxGeometry relative="1" x="-0.2094" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l34" edge="1" parent="1" source="o12" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m35" connectable="0" parent="l34" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="getFreeSlots(doctor, date)&lt;br&gt;book(patient, doctor, date, time)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l36" edge="1" parent="1" source="o10" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m37" connectable="0" parent="l36" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="book(patient, doctor, date, time)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l38" edge="1" parent="1" source="o11" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m39" connectable="0" parent="l38" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="can(MANAGE_APPOINTMENTS)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-85.6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l40" edge="1" parent="1" source="o13" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m41" connectable="0" parent="l40" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="new Appointment(…)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l42" edge="1" parent="1" source="o13" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m43" connectable="0" parent="l42" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="new BookedState()" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l44" edge="1" parent="1" source="o12" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m45" connectable="0" parent="l44" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="writeEntities(appointments, FILE)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-114" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="o47" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="PatientsQueueController" vertex="1">
+          <mxGeometry height="40" width="168" x="70" y="924" as="geometry" />
+        </mxCell>
+        <mxCell id="o48" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="QueueServiceProxy" vertex="1">
+          <mxGeometry height="40" width="131" x="412" y="924" as="geometry" />
+        </mxCell>
+        <mxCell id="o49" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Session" vertex="1">
+          <mxGeometry height="40" width="110" x="422.5" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="o50" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="QueueServiceImplementation" vertex="1">
+          <mxGeometry height="40" width="187" x="717" y="924" as="geometry" />
+        </mxCell>
+        <mxCell id="o51" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="QueueEntry" vertex="1">
+          <mxGeometry height="40" width="110" x="755.5" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="o52" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="AppointmentServiceImplementation" vertex="1">
+          <mxGeometry height="40" width="225" x="1159.9" y="924" as="geometry" />
+        </mxCell>
+        <mxCell id="o53" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Appointment" vertex="1">
+          <mxGeometry height="40" width="110" x="1603.2" y="924" as="geometry" />
+        </mxCell>
+        <mxCell id="o54" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="AppointmentState" vertex="1">
+          <mxGeometry height="40" width="124" x="1596.2" y="1034" as="geometry" />
+        </mxCell>
+        <mxCell id="o55" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="WriterAdapter" vertex="1">
+          <mxGeometry height="40" width="110" x="755.5" y="1034" as="geometry" />
+        </mxCell>
+        <mxCell id="o56" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Writer" vertex="1">
+          <mxGeometry height="40" width="110" x="755.5" y="1144" as="geometry" />
+        </mxCell>
+        <mxCell id="l57" edge="1" parent="1" source="o47" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o48">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m58" connectable="0" parent="l57" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="checkIn(a, priority)&lt;br&gt;callNext()&lt;br&gt;start(entry)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-29" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l59" edge="1" parent="1" source="o48" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o49">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m60" connectable="0" parent="l59" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="can(MANAGE_QUEUE)&lt;br&gt;log(description)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-63.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l61" edge="1" parent="1" source="o50" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o48">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m62" connectable="0" parent="l61" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="checkIn(a, priority)&lt;br&gt;callNext()&lt;br&gt;start(entry)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-29" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l63" edge="1" parent="1" source="o52" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o50">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m64" connectable="0" parent="l63" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="checkIn(a)&lt;br&gt;start(appointment)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l65" edge="1" parent="1" source="o53" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o52">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m66" connectable="0" parent="l65" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="checkIn()&lt;br&gt;start()" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l67" edge="1" parent="1" source="o53" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o54">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m68" connectable="0" parent="l67" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="checkIn(this)&lt;br&gt;start(this)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="50.9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m69" connectable="0" parent="l67" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="setState(new CheckedInState())&lt;br&gt;setState(new InProgressState())" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-107.6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l70" edge="1" parent="1" source="o52" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o55">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1272.4" y="1054" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m71" connectable="0" parent="l70" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="writeEntities(appointments, FILE)" vertex="1">
+          <mxGeometry relative="1" x="0.1811" as="geometry">
+            <mxPoint y="15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l72" edge="1" parent="1" source="o55" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o56">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m73" connectable="0" parent="l72" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="write(info, file)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="63.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l74" edge="1" parent="1" source="o51" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o50">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m75" connectable="0" parent="l74" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="new QueueEntry(…)&lt;br&gt;setCalled(true)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-63.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l76" edge="1" parent="1" source="o50" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o55">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m77" connectable="0" parent="l76" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="writeEntities(all, FILE)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="85.6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="o79" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="ConsultationsController" vertex="1">
+          <mxGeometry height="40" width="168" x="73.5" y="1466" as="geometry" />
+        </mxCell>
+        <mxCell id="o80" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="ConsultationFormMediator" vertex="1">
+          <mxGeometry height="40" width="175" x="70" y="1344" as="geometry" />
+        </mxCell>
+        <mxCell id="o81" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="PrescriptionItem" vertex="1">
+          <mxGeometry height="40" width="124" x="95.5" y="1576" as="geometry" />
+        </mxCell>
+        <mxCell id="o82" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="ConsultationServiceProxy" vertex="1">
+          <mxGeometry height="40" width="175" x="406.4" y="1466" as="geometry" />
+        </mxCell>
+        <mxCell id="o83" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Session" vertex="1">
+          <mxGeometry height="40" width="110" x="438.9" y="1344" as="geometry" />
+        </mxCell>
+        <mxCell id="o84" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="ConsultationServiceImplementation" vertex="1">
+          <mxGeometry height="40" width="231" x="742.8" y="1466" as="geometry" />
+        </mxCell>
+        <mxCell id="o85" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Prescription" vertex="1">
+          <mxGeometry height="40" width="110" x="803.3" y="1344" as="geometry" />
+        </mxCell>
+        <mxCell id="o86" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="AppointmentServiceImplementation" vertex="1">
+          <mxGeometry height="40" width="225" x="1229.6999999999998" y="1466" as="geometry" />
+        </mxCell>
+        <mxCell id="o87" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Appointment" vertex="1">
+          <mxGeometry height="40" width="110" x="1666.6999999999998" y="1466" as="geometry" />
+        </mxCell>
+        <mxCell id="o88" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="AppointmentState" vertex="1">
+          <mxGeometry height="40" width="124" x="1659.6999999999998" y="1576" as="geometry" />
+        </mxCell>
+        <mxCell id="o89" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="WriterAdapter" vertex="1">
+          <mxGeometry height="40" width="110" x="803.3" y="1576" as="geometry" />
+        </mxCell>
+        <mxCell id="o90" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Writer" vertex="1">
+          <mxGeometry height="40" width="110" x="803.3" y="1686" as="geometry" />
+        </mxCell>
+        <mxCell id="l91" edge="1" parent="1" source="o79" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o81">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m92" connectable="0" parent="l91" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="new PrescriptionItem(…)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="82.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l93" edge="1" parent="1" source="o79" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o80">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m94" connectable="0" parent="l93" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="itemsChanged()&lt;br&gt;reset()" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-54.1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l95" edge="1" parent="1" source="o79" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o82">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m96" connectable="0" parent="l95" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="complete(a, items)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l97" edge="1" parent="1" source="o82" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o83">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m98" connectable="0" parent="l97" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="can(COMPLETE_CONSULTATIONS)&lt;br&gt;can(PRESCRIBE_MEDICINE)&lt;br&gt;log(description)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-95" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l99" edge="1" parent="1" source="o84" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o82">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m100" connectable="0" parent="l99" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="complete(a, items)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l101" edge="1" parent="1" source="o84" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o85">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m102" connectable="0" parent="l101" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="new Prescription(…)&lt;br&gt;addItem(item)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-69.8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l103" edge="1" parent="1" source="o84" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o89">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m104" connectable="0" parent="l103" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="writeEntities(prescriptions, FILE)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="117.1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l105" edge="1" parent="1" source="o89" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o90">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m106" connectable="0" parent="l105" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="write(info, file)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="63.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l107" edge="1" parent="1" source="o86" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o84">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m108" connectable="0" parent="l107" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="complete(a)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l109" edge="1" parent="1" source="o87" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o86">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m110" connectable="0" parent="l109" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="complete()" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l111" edge="1" parent="1" source="o87" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o88">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m112" connectable="0" parent="l111" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="complete(this)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="54.1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m113" connectable="0" parent="l111" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="setState(new CompletedState())" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-104.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l114" edge="1" parent="1" source="o86" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o89">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1342.1999999999998" y="1596" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m115" connectable="0" parent="l114" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="writeEntities(appointments, FILE)" vertex="1">
+          <mxGeometry relative="1" x="0.1734" as="geometry">
+            <mxPoint y="15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="o117" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="PharmacyController" vertex="1">
+          <mxGeometry height="40" width="137" x="70" y="2022" as="geometry" />
+        </mxCell>
+        <mxCell id="o118" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="PharmacyServiceProxy" vertex="1">
+          <mxGeometry height="40" width="150" x="361.2" y="2022" as="geometry" />
+        </mxCell>
+        <mxCell id="o119" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Session" vertex="1">
+          <mxGeometry height="40" width="110" x="381.2" y="1886" as="geometry" />
+        </mxCell>
+        <mxCell id="o120" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="PharmacyServiceImplementation" vertex="1">
+          <mxGeometry height="40" width="206" x="700.4" y="2022" as="geometry" />
+        </mxCell>
+        <mxCell id="o121" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Prescription" vertex="1">
+          <mxGeometry height="40" width="110" x="1094.8" y="2022" as="geometry" />
+        </mxCell>
+        <mxCell id="o122" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="PrescriptionItem" vertex="1">
+          <mxGeometry height="40" width="124" x="1087.8" y="2132" as="geometry" />
+        </mxCell>
+        <mxCell id="o123" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Medicine" vertex="1">
+          <mxGeometry height="40" width="110" x="748.4" y="1886" as="geometry" />
+        </mxCell>
+        <mxCell id="o124" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="WriterAdapter" vertex="1">
+          <mxGeometry height="40" width="110" x="748.4" y="2132" as="geometry" />
+        </mxCell>
+        <mxCell id="o125" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Writer" vertex="1">
+          <mxGeometry height="40" width="110" x="748.4" y="2242" as="geometry" />
+        </mxCell>
+        <mxCell id="l126" edge="1" parent="1" source="o117" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o118">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m127" connectable="0" parent="l126" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="dispense(p)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l128" edge="1" parent="1" source="o118" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o119">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m129" connectable="0" parent="l128" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="can(DISPENSE_MEDICATION)&lt;br&gt;log(description)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-85.6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l130" edge="1" parent="1" source="o120" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o118">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m131" connectable="0" parent="l130" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="dispense(p)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l132" edge="1" parent="1" source="o120" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o121">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m133" connectable="0" parent="l132" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="canDispense()&lt;br&gt;setStatus(DISPENSED)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l134" edge="1" parent="1" source="o123" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o120">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m135" connectable="0" parent="l134" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="removeStock(give)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-63.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l136" edge="1" parent="1" source="o120" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o122">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m137" connectable="0" parent="l136" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="addDispensed(give)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-10" y="31.4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l138" edge="1" parent="1" source="o120" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o124">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m139" connectable="0" parent="l138" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="writeEntities(medicines, FILE)&lt;br&gt;writeEntities(prescriptions, FILE)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-117.1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l140" edge="1" parent="1" source="o124" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o125">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m141" connectable="0" parent="l140" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="write(info, file)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="63.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="o143" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="BillingController" vertex="1">
+          <mxGeometry height="40" width="131" x="70" y="2592" as="geometry" />
+        </mxCell>
+        <mxCell id="o144" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="BillingServiceProxy" vertex="1">
+          <mxGeometry height="40" width="143" x="494.70000000000005" y="2592" as="geometry" />
+        </mxCell>
+        <mxCell id="o145" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Session" vertex="1">
+          <mxGeometry height="40" width="110" x="511.20000000000005" y="2442" as="geometry" />
+        </mxCell>
+        <mxCell id="o146" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="BillingServiceImplementation" vertex="1">
+          <mxGeometry height="40" width="200" x="931.4000000000001" y="2592" as="geometry" />
+        </mxCell>
+        <mxCell id="o147" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Invoice" vertex="1">
+          <mxGeometry height="40" width="110" x="1292.1" y="2592" as="geometry" />
+        </mxCell>
+        <mxCell id="o148" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="InvoiceState" vertex="1">
+          <mxGeometry height="40" width="110" x="1607.6" y="2592" as="geometry" />
+        </mxCell>
+        <mxCell id="o149" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="WriterAdapter" vertex="1">
+          <mxGeometry height="40" width="110" x="976.4000000000001" y="2714" as="geometry" />
+        </mxCell>
+        <mxCell id="o150" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="Writer" vertex="1">
+          <mxGeometry height="40" width="110" x="976.4000000000001" y="2824" as="geometry" />
+        </mxCell>
+        <mxCell id="l151" edge="1" parent="1" source="o143" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o144">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m152" connectable="0" parent="l151" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="createInvoice(a, extras, discount, tax)&lt;br&gt;pay(invoice, cash)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l153" edge="1" parent="1" source="o144" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o145">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m154" connectable="0" parent="l153" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="can(GENERATE_INVOICES)&lt;br&gt;log(description)&lt;br&gt;can(RECORD_PAYMENTS)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-79.3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l155" edge="1" parent="1" source="o146" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o144">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m156" connectable="0" parent="l155" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="createInvoice(a, extras, discount, tax)&lt;br&gt;pay(invoice, cash)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l157" edge="1" parent="1" source="o146" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o147">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m158" connectable="0" parent="l157" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="new Invoice(…)&lt;br&gt;pay(cash)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l159" edge="1" parent="1" source="o147" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o148">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m160" connectable="0" parent="l159" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="new UnpaidState()&lt;br&gt;pay(this, cash)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m161" connectable="0" parent="l159" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="takePayment(cash)&lt;br&gt;setState(new PaidState())" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l162" edge="1" parent="1" source="o146" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o149">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m163" connectable="0" parent="l162" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="writeEntities(invoices, FILE)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="101.3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l164" edge="1" parent="1" source="o149" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="o150">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m165" connectable="0" parent="l164" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" value="write(info, file)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="63.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
