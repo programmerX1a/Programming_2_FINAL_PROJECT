@@ -1,0 +1,3 @@
+invoice_id,type,description,quantity,unit_price
+1,CONSULTATION,Dr. Abdullah,1,1000.0
+1,MEDICATION,Insulin,8,1.0

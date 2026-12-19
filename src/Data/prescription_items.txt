@@ -1,2 +1,3 @@
 prescription_id,medicine_id,quantity,dispensed,instructions
 1,1,1,1,1 tablet every day
+2,1,8,8,2 per day

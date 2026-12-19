@@ -1,0 +1,2 @@
+id,appointment_id,date,discount_percent,tax_percent,paid_amount
+1,6,2026-12-19,0.0,0.0,1008.0
