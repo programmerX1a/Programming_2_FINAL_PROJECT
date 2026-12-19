@@ -41,7 +41,7 @@ public class AppointmentAdapter implements ReaderAdapter<Appointment> {
             return appointments;
         } catch (FileNotFoundException ex) {
             throw new IllegalStateException("Appointments file not found: " + path, ex);
-        } catch (IllegalArgumentException ex) {      // bad number, date, time or status
+        } catch (IllegalArgumentException ex) {      
             throw new IllegalStateException(path + " contains invalid data: " + ex.getMessage(), ex);
         }
     }

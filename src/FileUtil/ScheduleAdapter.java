@@ -18,7 +18,7 @@ public class ScheduleAdapter implements ReaderAdapter<Schedule> {
         return all;
     }
 
-    // doctor id → that doctor's working days
+    
     public Map<Integer, ArrayList<Schedule>> getByDoctor(String path) {
         try {
             Map<Integer, ArrayList<Schedule>> result = new HashMap<>();

@@ -66,10 +66,8 @@ public class BillingServiceImplementation implements BillingService {
         ArrayList<BillItem> charges = new ArrayList<>();
         if (appointment == null) return charges;
 
-        // consultation fee of the appointment's doctor
         charges.add(new ConsultationCharge(appointment.getDoctor()));
 
-        // medicines actually dispensed for this appointment
         for (Prescription p : prescriptions) {
             if (p.getAppointment().getID() != appointment.getID()) continue;
             for (PrescriptionItem item : p.getItems()) {
@@ -96,7 +94,6 @@ public class BillingServiceImplementation implements BillingService {
         int maxId = 0;
         for (Invoice inv : invoices) maxId = Math.max(maxId, inv.getID());
 
-        // a new invoice starts with nothing paid -> UnpaidState
         Invoice invoice = new Invoice(maxId + 1, appointment, LocalDate.now(), items,
                                       discountPercent, taxPercent, 0);
         invoices.add(invoice);
@@ -113,7 +110,7 @@ public class BillingServiceImplementation implements BillingService {
     public double pay(Invoice invoice, double amount) {
         if (invoice == null)
             throw new IllegalArgumentException("Select an invoice first");
-        double taken = invoice.pay(amount);                          // the state decides what happens
+        double taken = invoice.pay(amount);                          
         new InvoiceWriteAdapter().writeEntities(invoices, INVOICES_FILE);
         return taken;
     }

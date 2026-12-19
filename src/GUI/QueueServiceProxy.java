@@ -49,7 +49,7 @@ public class QueueServiceProxy implements QueueService {
 
     @Override
     public QueueEntry callNext() {
-        requireAny(Permissions.MANAGE_QUEUE, Permissions.EXAMINE_PATIENTS);
+        requireAny(Permissions.MANAGE_QUEUE);
         QueueEntry entry = real.callNext();
         session.log("called token #" + entry.getToken() + " (" + entry.getAppointment().getPatient().getName() + ")");
         return entry;
@@ -57,14 +57,14 @@ public class QueueServiceProxy implements QueueService {
 
     @Override
     public void start(QueueEntry e) {
-        requireAny(Permissions.MANAGE_QUEUE, Permissions.EXAMINE_PATIENTS);
+        requireAny(Permissions.MANAGE_QUEUE);
         real.start(e);
         session.log("started consultation for " + e.getAppointment().getPatient().getName());
     }
 
     @Override
     public void noShow(QueueEntry e) {
-        requireAny(Permissions.MANAGE_QUEUE, Permissions.EXAMINE_PATIENTS);
+        requireAny(Permissions.MANAGE_QUEUE);
         real.noShow(e);
         session.log("marked token #" + e.getToken() + " as no-show");
     }

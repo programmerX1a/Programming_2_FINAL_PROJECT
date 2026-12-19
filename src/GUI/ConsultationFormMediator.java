@@ -38,7 +38,7 @@ public class ConsultationFormMediator implements ConsultationMediator {
     @Override
     public void patientChanged() {
         Patient p = patientBox.getValue();
-        doctorBox.setValue(null);                                  // triggers doctorChanged()
+        doctorBox.setValue(null);                                 
         doctorBox.getItems().setAll(p == null ? java.util.List.of() : service.getDoctorsInProgress(p));
         doctorBox.setDisable(p == null);
     }
@@ -49,14 +49,14 @@ public class ConsultationFormMediator implements ConsultationMediator {
         Doctor d = doctorBox.getValue();
         appointmentList.getItems().setAll(p == null || d == null ? java.util.List.of() : service.getInProgress(p, d));
         appointmentList.setDisable(d == null);
-        appointmentList.getSelectionModel().clearSelection();      // triggers appointmentChanged()
+        appointmentList.getSelectionModel().clearSelection();      
         appointmentChanged();
     }
 
     @Override
     public void appointmentChanged() {
         boolean hasAppointment = appointmentList.getSelectionModel().getSelectedItem() != null;
-        items.clear();                                             // a new visit starts an empty prescription
+        items.clear();                                             
         setPrescriptionDisabled(!hasAppointment);
         completeBtn.setDisable(!hasAppointment);
         itemsChanged();

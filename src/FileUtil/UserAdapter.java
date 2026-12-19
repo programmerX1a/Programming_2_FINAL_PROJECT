@@ -21,7 +21,7 @@ public class UserAdapter implements ReaderAdapter<User> {
             return users;
         } catch (FileNotFoundException ex) {
             throw new IllegalStateException("Users file not found: " + path, ex);
-        } catch (IllegalArgumentException ex) {          // unknown role, missing password…
+        } catch (IllegalArgumentException ex) {          
             throw new IllegalStateException(path + " contains invalid data: " + ex.getMessage(), ex);
         }
     }

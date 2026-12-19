@@ -18,7 +18,7 @@ public class InvoiceAdapter implements ReaderAdapter<Invoice> {
     @Override
     public ArrayList<Invoice> getEntities(String path) {
         try {
-            // 1. read all items, grouped by invoice id
+            
             Map<Integer, ArrayList<BillItem>> itemsByInvoice = new HashMap<>();
             for (Map<String, String> row : Reader.read(ITEMS_FILE)) {
                 int invoiceId = Integer.parseInt(row.get("invoice_id"));
@@ -36,7 +36,7 @@ public class InvoiceAdapter implements ReaderAdapter<Invoice> {
                 itemsByInvoice.computeIfAbsent(invoiceId, k -> new ArrayList<>()).add(item);
             }
 
-            // 2. read the invoices and attach their items
+            
             ArrayList<Invoice> invoices = new ArrayList<>();
             for (Map<String, String> row : Reader.read(path)) {
                 int id = Integer.parseInt(row.get("id"));
@@ -49,7 +49,7 @@ public class InvoiceAdapter implements ReaderAdapter<Invoice> {
                 if (appointment == null)
                     throw new IllegalStateException(path + ": invoice " + id + " has unknown appointment " + appointmentId);
 
-                // missing in old files -> 0 (nothing paid yet)
+                
                 String paidText = row.get("paid_amount");
                 double paid = (paidText == null || paidText.isBlank()) ? 0 : Double.parseDouble(paidText.trim());
 

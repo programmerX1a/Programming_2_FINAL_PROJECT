@@ -21,20 +21,17 @@ import programming_2_final_project.SceneNavigator;
 
 public class AppointmentsController implements Initializable {
 
-    // ───────────── sidebar ─────────────
     @FXML private Button overview, patients, doctors, appointments, patients_queue,
                          consultations, pharmacy, billing, reports, users, logout;
     @FXML private Label user_display;
     @FXML private Label role_display;
 
-    // ───────────── booking form ─────────────
     @FXML private ComboBox<Patient> patient_box;
     @FXML private ComboBox<Doctor> doctor_box;
     @FXML private DatePicker date_picker;
     @FXML private ListView<LocalTime> slot_list;
     @FXML private Button book_btn;
 
-    // ───────────── appointments table ─────────────
     @FXML private TableView<Appointment> appointments_list;
     @FXML private TableColumn<Appointment, String> appt_id_col;
     @FXML private TableColumn<Appointment, String> appt_patient_col;
@@ -52,7 +49,6 @@ public class AppointmentsController implements Initializable {
     private AppointmentService appointmentService;
     private AppointmentMediator mediator;
 
-    // ═════════════ setup ═════════════
 
     public void init(Session session) {
         this.session = session;
@@ -67,18 +63,16 @@ public class AppointmentsController implements Initializable {
                     new AppointmentServiceImplementation(patientService.getAll(), doctorService.getAllDoctors()),
                     session);
 
-            // step 1 only offers active patients
             for (Patient p : patientService.getAll())
                 if (p.getStatus()) patient_box.getItems().add(p);
             doctor_box.getItems().setAll(doctorService.getAllDoctors());
             appointments_array.setAll(appointmentService.getAll());
 
-        } catch (IllegalStateException exc) {          // missing or broken data file
+        } catch (IllegalStateException exc) {          
             error.setText(exc.getMessage());
             return;
         }
 
-        // the mediator coordinates the booking form
         mediator = new AppointmentFormMediator(patient_box, doctor_box, date_picker, slot_list, book_btn, appointmentService);
 
         patient_box.valueProperty().addListener((o, a, b) -> mediator.patientChanged());
@@ -89,11 +83,9 @@ public class AppointmentsController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // how patients and doctors appear in the dropdowns
         showAs(patient_box, p -> p.getID() + " - " + p.getName());
         showAs(doctor_box, d -> d.getName() + " (" + d.getDepartment().getName() + ")");
 
-        // grey out past dates and days the chosen doctor doesn't work
         date_picker.setDayCellFactory(picker -> new DateCell() {
             @Override
             public void updateItem(LocalDate date, boolean empty) {
@@ -104,7 +96,6 @@ public class AppointmentsController implements Initializable {
             }
         });
 
-        // table columns
         appt_id_col.setCellValueFactory(c -> new SimpleStringProperty(String.valueOf(c.getValue().getID())));
         appt_patient_col.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getPatient().getName()));
         appt_doctor_col.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDoctor().getName()));
@@ -116,7 +107,6 @@ public class AppointmentsController implements Initializable {
         appointments_list.setPlaceholder(new Label("No appointments yet"));
     }
 
-    // ═════════════ actions ═════════════
 
     @FXML
     private void book() {
@@ -155,7 +145,6 @@ public class AppointmentsController implements Initializable {
         }
     }
 
-    // ═════════════ helpers ═════════════
 
     private boolean worksOn(Doctor d, LocalDate date) {
         Days day = Days.valueOf(date.getDayOfWeek().name());
@@ -164,7 +153,6 @@ public class AppointmentsController implements Initializable {
         return false;
     }
 
-    // shows items in a ComboBox using the given text instead of toString()
     private <T> void showAs(ComboBox<T> box, Function<T, String> text) {
         box.setConverter(new StringConverter<T>() {
             @Override public String toString(T item)  { return item == null ? "" : text.apply(item); }
@@ -176,7 +164,6 @@ public class AppointmentsController implements Initializable {
         return (Stage) ((Node) e.getSource()).getScene().getWindow();
     }
 
-    // ═════════════ sidebar navigation ═════════════
 
     @FXML public void switch_overview(ActionEvent e)      { DashboardController c = SceneNavigator.switchTo(stageOf(e), "Dashboard"); c.init(session); }
     @FXML public void switch_patients(ActionEvent e)      { PatientsController c = SceneNavigator.switchTo(stageOf(e), "Patients"); c.init(session); }

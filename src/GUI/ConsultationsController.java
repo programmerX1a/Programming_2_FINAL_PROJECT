@@ -19,18 +19,15 @@ import programming_2_final_project.SceneNavigator;
 
 public class ConsultationsController implements Initializable {
 
-    // ───────────── sidebar ─────────────
     @FXML private Button overview, patients, doctors, appointments, patients_queue,
                          consultations, pharmacy, billing, reports, users, logout;
     @FXML private Label user_display;
     @FXML private Label role_display;
 
-    // ───────────── visit selection ─────────────
     @FXML private ComboBox<Patient> patient_box;
     @FXML private ComboBox<Doctor> doctor_box;
     @FXML private ListView<Appointment> appointment_list;
 
-    // ───────────── prescription ─────────────
     @FXML private ComboBox<Medicine> medicine_box;
     @FXML private TextField quantity_field;
     @FXML private TextField instructions_field;
@@ -47,7 +44,6 @@ public class ConsultationsController implements Initializable {
     private ConsultationService consultationService;
     private ConsultationMediator mediator;
 
-    // ═════════════ setup ═════════════
 
     public void init(Session session) {
         this.session = session;
@@ -71,7 +67,6 @@ public class ConsultationsController implements Initializable {
                 medicine_box, quantity_field, instructions_field,
                 add_item_btn, remove_item_btn, complete_btn, items, consultationService);
 
-        // components only report changes; the mediator decides what reacts
         patient_box.valueProperty().addListener((o, a, b) -> mediator.patientChanged());
         doctor_box.valueProperty().addListener((o, a, b) -> mediator.doctorChanged());
         appointment_list.getSelectionModel().selectedItemProperty().addListener((o, a, b) -> mediator.appointmentChanged());
@@ -100,7 +95,6 @@ public class ConsultationsController implements Initializable {
         items_table.setPlaceholder(new Label("No medicines added"));
     }
 
-    // ═════════════ actions ═════════════
 
     @FXML
     private void addItem() {
@@ -162,7 +156,6 @@ public class ConsultationsController implements Initializable {
         }
     }
 
-    // ═════════════ helpers ═════════════
 
     private <T> void showAs(ComboBox<T> box, Function<T, String> text) {
         box.setConverter(new StringConverter<T>() {
@@ -175,7 +168,6 @@ public class ConsultationsController implements Initializable {
         return (Stage) ((Node) e.getSource()).getScene().getWindow();
     }
 
-    // ═════════════ sidebar navigation ═════════════
 
     @FXML public void switch_overview(ActionEvent e)      { DashboardController c = SceneNavigator.switchTo(stageOf(e), "Dashboard"); c.init(session); }
     @FXML public void switch_patients(ActionEvent e)      { PatientsController c = SceneNavigator.switchTo(stageOf(e), "Patients"); c.init(session); }
