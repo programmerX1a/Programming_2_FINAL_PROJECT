@@ -1,6 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <mxfile host="app.diagrams.net">
   <diagram id="activity" name="Activity Diagram">
-    <mxGraphModel dx="2438" dy="1340" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="2946" dy="1619" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -127,7 +128,7 @@
           <mxGeometry height="54" width="220" x="480" y="1153" as="geometry" />
         </mxCell>
         <mxCell id="d_rx" parent="1" style="rhombus;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="40" width="40" x="570" y="1240" as="geometry" />
+          <mxGeometry height="40" width="40" x="570" y="1270" as="geometry" />
         </mxCell>
         <mxCell id="f17" edge="1" parent="1" source="startc" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="d_med" value="">
           <mxGeometry relative="1" as="geometry">
@@ -175,11 +176,6 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="f24" edge="1" parent="1" source="complete" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="d_rx" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
-        </mxCell>
         <mxCell id="dispense" parent="1" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Dispense the medicine" vertex="1">
           <mxGeometry height="48" width="200" x="830" y="1386" as="geometry" />
         </mxCell>
@@ -217,9 +213,6 @@
             <mxPoint x="62" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m_bill" parent="1" style="rhombus;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="34" width="34" x="1253" y="1663" as="geometry" />
-        </mxCell>
         <mxCell id="invoice" parent="1" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="Generate the invoice (consultation fee, medicine given, extra charges)" vertex="1">
           <mxGeometry height="66" width="220" x="1160" y="1732" as="geometry" />
         </mxCell>
@@ -234,28 +227,6 @@
         </mxCell>
         <mxCell id="e" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
           <mxGeometry height="30" width="30" x="1255" y="2090" as="geometry" />
-        </mxCell>
-        <mxCell id="f29" edge="1" parent="1" source="d_rx" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="m_bill" value="[no prescription]">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="-200" y="-12" as="offset" />
-            <Array as="points">
-              <mxPoint x="1270" y="1260" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="f30" edge="1" parent="1" source="dispensed" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="m_bill" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint as="offset" />
-            <Array as="points">
-              <mxPoint x="1200" y="1570" />
-              <mxPoint x="1200" y="1680" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="f31" edge="1" parent="1" source="m_bill" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="invoice" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
         </mxCell>
         <mxCell id="f32" edge="1" parent="1" source="invoice" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="pay" value="">
           <mxGeometry relative="1" as="geometry">
@@ -284,6 +255,34 @@
         <mxCell id="f36" edge="1" parent="1" source="change" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="e" value="">
           <mxGeometry relative="1" as="geometry">
             <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="50Y2c1XqqPHOV-nQ-Wcd-1" parent="1" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=strokeColor;rotation=90;" value="" vertex="1">
+          <mxGeometry height="80" width="5" x="587.5" y="1198.5" as="geometry" />
+        </mxCell>
+        <mxCell id="50Y2c1XqqPHOV-nQ-Wcd-2" edge="1" parent="1" source="complete" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.356;entryY=0.506;entryDx=0;entryDy=0;entryPerimeter=0;" target="50Y2c1XqqPHOV-nQ-Wcd-1" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="640" y="1230" as="sourcePoint" />
+            <mxPoint x="600" y="1217" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="50Y2c1XqqPHOV-nQ-Wcd-4" edge="1" parent="1" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="d_rx" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="590" y="1240" as="sourcePoint" />
+            <mxPoint x="580" y="1283" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="50Y2c1XqqPHOV-nQ-Wcd-5" edge="1" parent="1" source="50Y2c1XqqPHOV-nQ-Wcd-1" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=1.189;exitY=0.298;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="invoice" value="">
+          <mxGeometry relative="1" x="0.0014" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="606.16" y="1270" />
+              <mxPoint x="1270" y="1270" />
+            </Array>
+            <mxPoint x="700" y="1270" as="sourcePoint" />
+            <mxPoint x="1270" y="1670" as="targetPoint" />
           </mxGeometry>
         </mxCell>
       </root>

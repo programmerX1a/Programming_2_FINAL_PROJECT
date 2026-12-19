@@ -2,3 +2,4 @@ id,appointment_id,status
 1,10,DISPENSED
 2,6,DISPENSED
 3,11,DISPENSED
+4,14,DISPENSED

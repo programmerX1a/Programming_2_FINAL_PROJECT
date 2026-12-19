@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36599909/README.md)
 # Smart Hospital Management System – Design Report
 
 ## System Structure

@@ -5,3 +5,6 @@ invoice_id,type,description,quantity,unit_price
 2,MEDICATION,Insulin,5,1.0
 2,MEDICATION,Betacore,5,8.0
 2,ADDITIONAL,Tools,1,200.0
+3,CONSULTATION,Dr. Abdullah,1,1000.0
+4,CONSULTATION,nn,1,1.0
+4,MEDICATION,Insulin,1,1.0
