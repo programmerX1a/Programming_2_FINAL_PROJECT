@@ -23,7 +23,6 @@ import GUI.*;
  */
 public class DoctorsController implements Initializable {
 
-    // ───────────── sidebar ─────────────
     @FXML private Button patients;
     @FXML private Button appointments;
     @FXML private Button patients_queue;
@@ -38,7 +37,6 @@ public class DoctorsController implements Initializable {
     @FXML private Label user_display;
     @FXML private Label role_display;
 
-    // ───────────── doctors table ─────────────
     @FXML private TableView<Doctor> doctors_list;
     @FXML private TableColumn<Doctor, String> doctor_id_col;
     @FXML private TableColumn<Doctor, String> doctor_name_col;
@@ -46,23 +44,19 @@ public class DoctorsController implements Initializable {
     @FXML private TableColumn<Doctor, String> fee_col;
     @FXML private TableColumn<Doctor, String> schedule_col;
 
-    // ───────────── doctor form ─────────────
     @FXML private TextField id;
     @FXML private TextField name;
     @FXML private ComboBox<Department> department_box;
     @FXML private TextField fee;
 
-    // ───────────── schedule editor ─────────────
     @FXML private ComboBox<Days> day_box;
     @FXML private Spinner<Integer> start_hour;
     @FXML private Spinner<Integer> end_hour;
     @FXML private ListView<Schedule> schedule_list;
 
-    // ───────────── departments ─────────────
     @FXML private TextField department_name;
     @FXML private ListView<Department> department_list;
 
-    // ───────────── header ─────────────
     @FXML private TextField search_bar;
     @FXML private Label error;
 
@@ -72,7 +66,6 @@ public class DoctorsController implements Initializable {
     private Session session;
     private DoctorService doctorService;
 
-    // ═════════════ setup ═════════════
 
     public void init(Session session) {
         this.session = session;
@@ -105,7 +98,6 @@ public class DoctorsController implements Initializable {
         department_list.setItems(departments_array);
         id.setEditable(true);
 
-        // clicking a doctor fills the form and shows their working hours
         doctors_list.getSelectionModel().selectedItemProperty().addListener((obs, old, d) -> {
             if (d != null) {
                 id.setText(String.valueOf(d.getID()));
@@ -119,13 +111,12 @@ public class DoctorsController implements Initializable {
         });
     }
 
-    // ═════════════ doctors ═════════════
 
     @FXML
     private void add() {
         try {
             Doctor d = new Doctor(nextDoctorId(), readDepartment(), readName(), readFee(), new ArrayList<Schedule>());
-            doctorService.addDoctor(d);                 // proxy checks MANAGE_DOCTORS → real adds + saves
+            doctorService.addDoctor(d);                 
             doctors_array.add(d);
             clearForm();
             error.setText("");
@@ -143,7 +134,7 @@ public class DoctorsController implements Initializable {
             if (old == null) throw new IllegalArgumentException("Select a doctor first");
 
             Doctor updated = new Doctor(nextDoctorId(), readDepartment(), readName(), readFee(), new ArrayList<Schedule>());
-            doctorService.updateDoctor(old, updated);   // keeps the existing schedule
+            doctorService.updateDoctor(old, updated);   
 
             doctors_array.set(doctors_array.indexOf(old), updated);
             doctors_list.getSelectionModel().select(updated);
@@ -186,7 +177,6 @@ public class DoctorsController implements Initializable {
         error.setText("");
     }
 
-    // ═════════════ schedules ═════════════
 
     @FXML
     private void addHours() {
@@ -196,8 +186,8 @@ public class DoctorsController implements Initializable {
             if (day_box.getValue() == null) throw new IllegalArgumentException("Choose a day");
 
             Schedule s = new Schedule(day_box.getValue(),
-                    new Hours(start_hour.getValue(), end_hour.getValue()));   // Hours validates start < end
-            doctorService.addSchedule(d, s);                                   // Doctor checks overlaps
+                    new Hours(start_hour.getValue(), end_hour.getValue()));   
+            doctorService.addSchedule(d, s);                                   
 
             schedule_list.getItems().setAll(d.getSchedule());
             doctors_list.refresh();
@@ -223,12 +213,11 @@ public class DoctorsController implements Initializable {
         }
     }
 
-    // ═════════════ departments ═════════════
 
     @FXML
     private void addDepartment() {
         try {
-            Department dep = doctorService.addDepartment(department_name.getText());   // checks MANAGE_DEPARTMENTS
+            Department dep = doctorService.addDepartment(department_name.getText());   
             departments_array.add(dep);
             department_name.clear();
             error.setText("");
@@ -256,7 +245,6 @@ public class DoctorsController implements Initializable {
         }
     }
 
-    // ═════════════ helpers ═════════════
 
     private String readName() {
         if (name.getText().isBlank()) throw new IllegalArgumentException("Name cannot be empty");
@@ -270,7 +258,7 @@ public class DoctorsController implements Initializable {
 
     private double readFee() {
         if (fee.getText().isBlank()) throw new IllegalArgumentException("Fee is required");
-        double value = Double.parseDouble(fee.getText().trim());   // NumberFormatException → caught by caller
+        double value = Double.parseDouble(fee.getText().trim());   
         if (value < 0) throw new IllegalArgumentException("Fee cannot be negative");
         return value;
     }
@@ -278,13 +266,13 @@ public class DoctorsController implements Initializable {
     private int nextDoctorId() {
     String text = id.getText().trim();
 
-    if (text.isEmpty()) {                                   // nothing typed → auto ID
+    if (text.isEmpty()) {                                   
         int max = 0;
         for (Doctor d : doctors_array) max = Math.max(max, d.getID());
         return max + 1;
     }
 
-    int chosen = Integer.parseInt(text);                     // typed → use it (NumberFormatException → caught)
+    int chosen = Integer.parseInt(text);                     
     if (chosen <= 0)
         throw new IllegalArgumentException("ID must be a positive number");
     return chosen;
@@ -319,7 +307,6 @@ public class DoctorsController implements Initializable {
         return (Stage) ((Node) e.getSource()).getScene().getWindow();
     }
 
-    // ═════════════ sidebar navigation ═════════════
 
     @FXML
     public void switch_overview(ActionEvent e) {

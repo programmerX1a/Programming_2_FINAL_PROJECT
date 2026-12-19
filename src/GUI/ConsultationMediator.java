@@ -5,5 +5,5 @@ public interface ConsultationMediator {
     void doctorChanged();
     void appointmentChanged();
     void itemsChanged();
-    void reset();             // after completing: reload and clear the form
+    void reset();            
 }

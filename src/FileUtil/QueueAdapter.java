@@ -23,7 +23,7 @@ public class QueueAdapter implements ReaderAdapter<QueueEntry> {
                 Appointment appointment = null;
                 for (Appointment a : appointments)
                     if (a.getID() == appointmentId) appointment = a;
-                if (appointment == null) continue;          // appointment no longer exists: skip
+                if (appointment == null) continue;         
 
                 entries.add(new QueueEntry(
                         Integer.parseInt(row.get("token")),

@@ -19,12 +19,13 @@ public class LoginAuthenticator {
     public LoginAuthenticator(){
         
     }
-    public static User authenticate(String username,String password) throws FileNotFoundException{
+    public static User authenticate(String username,String password){
         if(username.isBlank() || password.isBlank()){
             throw new LoginAuthenticationException("Username and Password fields cannot be empty");
         }
-        ArrayList<Map<String,String>> info=Reader.read("users.txt");
-        for(Map<String,String> user:info){
+        try{
+            ArrayList<Map<String,String>> info=Reader.read("users.txt");
+            for(Map<String,String> user:info){
             if(user.get("username").equals(username)){
                 if(user.get("password").equals(password)){
                     UserAdapter adapter=new UserAdapter();
@@ -37,6 +38,12 @@ public class LoginAuthenticator {
             }
         }
         throw new LoginAuthenticationException("Username/Password is incorrect");
+        
+        }
+        catch(NullPointerException | FileNotFoundException exc ){
+            throw new LoginAuthenticationException("Couldn't load users' data");
+        }
+        
         
     } 
     

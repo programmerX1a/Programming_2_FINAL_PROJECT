@@ -11,3 +11,4 @@ id,name,phone,age,emergency_contact,address,status
 60,A1,092,99,0392,AIS1,true
 991,A1,092,91,0392,AIS1,true
 992,A1,092,99,03922,AIS1,true
+494,98,,1,,,false

@@ -32,7 +32,6 @@ public class AppointmentServiceImplementation implements AppointmentService {
 
         Days day = Days.valueOf(date.getDayOfWeek().name());
 
-        // 1. every slot inside the doctor's working hours on that weekday
         for (Schedule s : doctor.getSchedule()) {
             if (s.getDay() != day) continue;
             int startMin = s.getHours().getStart() * 60;
@@ -41,12 +40,10 @@ public class AppointmentServiceImplementation implements AppointmentService {
                 slots.add(LocalTime.of(m / 60, m % 60));
         }
 
-        // 2. remove slots already taken by active appointments
         for (Appointment a : appointments)
             if (a.isActive() && a.getDoctor().getID() == doctor.getID() && a.getDate().equals(date))
                 slots.remove(a.getTime());
 
-        // 3. today: remove times that have already passed
         if (date.equals(LocalDate.now())) {
             LocalTime now = LocalTime.now();
             slots.removeIf(t -> !t.isAfter(now));
@@ -65,14 +62,13 @@ public class AppointmentServiceImplementation implements AppointmentService {
         if (LocalDateTime.of(date, time).isBefore(LocalDateTime.now()))
             throw new IllegalArgumentException("Cannot book in the past");
 
-        // the slot must be inside working hours AND still free
         if (!getFreeSlots(doctor, date).contains(time))
             throw new IllegalArgumentException("This time is not available for " + doctor.getName());
 
         int maxId = 0;
         for (Appointment a : appointments) maxId = Math.max(maxId, a.getID());
 
-        Appointment a = new Appointment(maxId + 1, patient, doctor, date, time);   // starts BOOKED
+        Appointment a = new Appointment(maxId + 1, patient, doctor, date, time);   
         appointments.add(a);
         save();
         return a;
@@ -81,11 +77,11 @@ public class AppointmentServiceImplementation implements AppointmentService {
     @Override
     public void cancel(Appointment appointment) {
         if (appointment == null) throw new IllegalArgumentException("Select an appointment first");
-        appointment.cancel();          // State pattern: throws if this status can't be cancelled
+        appointment.cancel();          
         save();
     }
     @Override
-    public void checkIn(Appointment a)  { a.checkIn();  save(); }   // State throws if not allowed
+    public void checkIn(Appointment a)  { a.checkIn();  save(); }   
 
     @Override
     public void start(Appointment a)    { a.start();    save(); }

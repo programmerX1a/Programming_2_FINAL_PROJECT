@@ -24,7 +24,7 @@ public class AppointmentFormMediator implements AppointmentMediator {
         this.bookBtn = bookBtn;
         this.appointmentService = appointmentService;
 
-        // initial state: only the patient box is usable
+        
         doctorBox.setDisable(true);
         datePicker.setDisable(true);
         slotList.setDisable(true);
@@ -35,7 +35,7 @@ public class AppointmentFormMediator implements AppointmentMediator {
     public void patientChanged() {
         boolean hasPatient = patientBox.getValue() != null;
         doctorBox.setDisable(!hasPatient);
-        if (!hasPatient) doctorBox.setValue(null);     // also triggers doctorChanged()
+        if (!hasPatient) doctorBox.setValue(null);     
         updateBookButton();
     }
 
@@ -43,7 +43,7 @@ public class AppointmentFormMediator implements AppointmentMediator {
     public void doctorChanged() {
         boolean hasDoctor = doctorBox.getValue() != null;
         datePicker.setDisable(!hasDoctor);
-        datePicker.setValue(null);                      // a new doctor means choosing the date again
+        datePicker.setValue(null);                      
         refreshSlots();
     }
 

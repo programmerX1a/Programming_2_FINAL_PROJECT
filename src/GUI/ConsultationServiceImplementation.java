@@ -57,7 +57,6 @@ public class ConsultationServiceImplementation implements ConsultationService {
     @Override
     public Prescription complete(Appointment appointment, List<PrescriptionItem> items) {
         if (appointment == null) throw new IllegalArgumentException("Select an in-progress appointment");
-        // check BEFORE saving anything, so a failure can't leave a prescription without a completed visit
         if (appointment.getStatus() != AppointmentStatus.IN_PROGRESS)
             throw new IllegalStateException("Only an IN_PROGRESS appointment can be completed");
 
@@ -73,7 +72,7 @@ public class ConsultationServiceImplementation implements ConsultationService {
             new PrescriptionWriteAdapter().writeEntities(prescriptions, PRESCRIPTIONS_FILE);
         }
 
-        appointments.complete(appointment);        // State: IN_PROGRESS → COMPLETED, saved
+        appointments.complete(appointment);        
         return prescription;
     }
 

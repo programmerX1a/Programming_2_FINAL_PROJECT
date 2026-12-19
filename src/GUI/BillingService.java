@@ -12,5 +12,5 @@ public interface BillingService {
     Invoice createInvoice(Appointment appointment, List<AdditionalCharge> extras,
                           double discountPercent, double taxPercent);
     ArrayList<Invoice> getInvoices();
-    double pay(Invoice invoice, double amount);      // returns the amount actually taken
+    double pay(Invoice invoice, double amount);     
 }

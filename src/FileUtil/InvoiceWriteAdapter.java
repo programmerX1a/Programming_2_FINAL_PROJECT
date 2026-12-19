@@ -15,7 +15,7 @@ public class InvoiceWriteAdapter implements WriterAdapter<Invoice> {
         ArrayList<Map<String, String>> itemRows = new ArrayList<>();
 
         for (Invoice inv : invoices) {
-            Map<String, String> r = new LinkedHashMap<>();       // keeps the column order
+            Map<String, String> r = new LinkedHashMap<>();       
             r.put("id", Integer.toString(inv.getID()));
             r.put("appointment_id", Integer.toString(inv.getAppointment().getID()));
             r.put("date", inv.getDate().toString());
@@ -47,7 +47,7 @@ public class InvoiceWriteAdapter implements WriterAdapter<Invoice> {
                     i.put("quantity", Integer.toString(a.getQuantity()));
                     i.put("unit_price", Double.toString(a.getUnitPrice()));
                 } else {
-                    continue;   // unknown item type: not saved
+                    continue;   
                 }
                 itemRows.add(i);
             }

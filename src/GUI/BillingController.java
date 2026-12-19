@@ -20,17 +20,14 @@ import programming_2_final_project.SceneNavigator;
 
 public class BillingController implements Initializable {
 
-    // ───────────── sidebar ─────────────
     @FXML private Button overview, patients, doctors, appointments, patients_queue,
                          consultations, pharmacy, billing, reports, users, logout;
     @FXML private Label user_display;
     @FXML private Label role_display;
 
-    // ───────────── selection ─────────────
     @FXML private ComboBox<Patient> patient_box;
     @FXML private ListView<Appointment> appointment_list;
 
-    // ───────────── charges ─────────────
     @FXML private TableView<BillItem> charges_table;
     @FXML private TableColumn<BillItem, String> ch_type_col;
     @FXML private TableColumn<BillItem, String> ch_desc_col;
@@ -46,7 +43,6 @@ public class BillingController implements Initializable {
     @FXML private Button generate_btn;
     @FXML private TextArea summary_area;
 
-    // ───────────── invoices ─────────────
     @FXML private TableView<Invoice> invoices_table;
     @FXML private TableColumn<Invoice, String> inv_id_col;
     @FXML private TableColumn<Invoice, String> inv_patient_col;
@@ -57,7 +53,6 @@ public class BillingController implements Initializable {
     @FXML private TableColumn<Invoice, String> inv_balance_col;
     @FXML private TableColumn<Invoice, String> inv_status_col;
 
-    // ───────────── payment ─────────────
     @FXML private TextField payment_field;
 
     @FXML private Label error;
@@ -67,7 +62,6 @@ public class BillingController implements Initializable {
     private Session session;
     private BillingService billingService;
 
-    // ═════════════ setup ═════════════
 
     public void init(Session session) {
         this.session = session;
@@ -83,7 +77,6 @@ public class BillingController implements Initializable {
             billingService = new BillingServiceProxy(new BillingServiceImplementation(appointmentService), session);
 
             patient_box.getItems().setAll(billingService.getPatientsWithCompleted());
-            // the table shows the SAME Invoice objects the service keeps, so payments appear right away
             invoices_table.getItems().setAll(billingService.getInvoices());
         } catch (IllegalStateException exc) {
             error.setText(exc.getMessage());
@@ -92,7 +85,6 @@ public class BillingController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // patient dropdown text
         patient_box.setConverter(new StringConverter<Patient>() {
             @Override
             public String toString(Patient p) {
@@ -105,7 +97,6 @@ public class BillingController implements Initializable {
             }
         });
 
-        // appointment list text
         appointment_list.setCellFactory(lv -> new ListCell<Appointment>() {
             @Override
             protected void updateItem(Appointment a, boolean empty) {
@@ -121,14 +112,12 @@ public class BillingController implements Initializable {
         });
         appointment_list.setPlaceholder(new Label("Choose a patient"));
 
-        // charges table
         ch_type_col.setCellValueFactory(c -> new SimpleStringProperty(typeOf(c.getValue())));
         ch_desc_col.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().describe()));
         ch_total_col.setCellValueFactory(c -> new SimpleStringProperty(String.format("%.2f", c.getValue().getTotal())));
         charges_table.setItems(charges);
         charges_table.setPlaceholder(new Label("Choose a completed appointment"));
 
-        // invoices table
         inv_id_col.setCellValueFactory(c -> new SimpleStringProperty(String.valueOf(c.getValue().getID())));
         inv_patient_col.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getAppointment().getPatient().getName()));
         inv_doctor_col.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getAppointment().getDoctor().getName()));
@@ -139,26 +128,21 @@ public class BillingController implements Initializable {
         inv_status_col.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getStatus().name()));
         invoices_table.setPlaceholder(new Label("No invoices yet"));
 
-        // step 1: patient → their completed appointments
         patient_box.valueProperty().addListener((o, old, p) -> {
             if (billingService == null) return;
             appointment_list.getItems().setAll(billingService.getCompletedAppointments(p));
         });
 
-        // step 2: appointment → its charges
         appointment_list.getSelectionModel().selectedItemProperty().addListener((o, old, a) -> loadCharges(a));
 
-        // recalculate the preview when discount or tax changes
         discount_field.textProperty().addListener((o, old, v) -> updatePreview());
         tax_field.textProperty().addListener((o, old, v) -> updatePreview());
 
-        // selecting a saved invoice shows its full breakdown and payment state
         invoices_table.getSelectionModel().selectedItemProperty().addListener((o, old, inv) -> showInvoice(inv));
 
         setFormDisabled(true);
     }
 
-    // ═════════════ actions ═════════════
 
     @FXML
     private void addExtra() {
@@ -226,7 +210,6 @@ public class BillingController implements Initializable {
         }
     }
 
-    // cash payment: the cashier enters what the client handed over
     @FXML
     private void payInvoice() {
         try {
@@ -254,7 +237,6 @@ public class BillingController implements Initializable {
         }
     }
 
-    // ═════════════ helpers ═════════════
 
     private void showInvoice(Invoice inv) {
         if (inv == null) return;
@@ -288,7 +270,6 @@ public class BillingController implements Initializable {
         updatePreview();
     }
 
-    // builds a temporary, unsaved invoice to preview the decorated total
     private void updatePreview() {
         Appointment a = appointment_list.getSelectionModel().getSelectedItem();
         if (a == null || charges.isEmpty()) return;
@@ -338,7 +319,6 @@ public class BillingController implements Initializable {
         return (Stage) ((Node) e.getSource()).getScene().getWindow();
     }
 
-    // ═════════════ sidebar navigation ═════════════
 
     @FXML
     public void switch_overview(ActionEvent e) {

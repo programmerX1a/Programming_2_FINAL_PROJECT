@@ -23,7 +23,6 @@ public class DoctorImplementationService implements DoctorService {
         doctors = new DoctorAdapter(DEPARTMENTS_FILE, SCHEDULES_FILE).getEntities(DOCTORS_FILE);
     }
 
-    // ───── doctors ─────
 
     @Override
     public ArrayList<Doctor> getAllDoctors() {
@@ -70,12 +69,12 @@ public class DoctorImplementationService implements DoctorService {
         return results;
     }
 
-    // ───── schedules ─────
+    
 
     @Override
     public void addSchedule(Doctor d, Schedule s) {
         Doctor doctor = doctors.get(indexOfDoctor(d));
-        doctor.addSchedule(s);                 // Doctor checks for overlapping hours
+        doctor.addSchedule(s);                 
         saveDoctors();
     }
 
@@ -87,7 +86,7 @@ public class DoctorImplementationService implements DoctorService {
         saveDoctors();
     }
 
-    // ───── departments ─────
+    
 
     @Override
     public ArrayList<Department> getAllDepartments() {
@@ -121,9 +120,9 @@ public class DoctorImplementationService implements DoctorService {
         saveDepartments();
     }
 
-    // ───── helpers ─────
+    
 
-    private int indexOfDoctor(Doctor d) {             // find by ID, not by object
+    private int indexOfDoctor(Doctor d) {             
         if (d == null) throw new IllegalArgumentException("Select a doctor first");
         for (int i = 0; i < doctors.size(); i++)
             if (doctors.get(i).getID() == d.getID()) return i;

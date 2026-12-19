@@ -18,9 +18,9 @@ public class AppointmentWriteAdapter implements WriterAdapter<Appointment> {
             data.put("id", Integer.toString(a.getID()));
             data.put("patient_id", Integer.toString(a.getPatient().getID()));
             data.put("doctor_id", Integer.toString(a.getDoctor().getID()));
-            data.put("date", a.getDate().toString());      // 2026-12-20
-            data.put("time", a.getTime().toString());      // 10:30
-            data.put("status", a.getStatus().name());      // BOOKED
+            data.put("date", a.getDate().toString());     
+            data.put("time", a.getTime().toString());      
+            data.put("status", a.getStatus().name());      
             info.add(data);
         }
         try {

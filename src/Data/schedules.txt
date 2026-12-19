@@ -4,3 +4,4 @@ id,doctor_id,day,start,end
 3,11,TUESDAY,9,17
 4,11,FRIDAY,9,24
 5,12,FRIDAY,9,24
+6,12,SATURDAY,9,22
