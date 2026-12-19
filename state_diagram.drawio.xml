@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram id="state" name="State Diagram">
+    <mxGraphModel dx="3535" dy="1943" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="a_init" parent="1" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="70" y="233" as="geometry" />
+        </mxCell>
+        <mxCell id="a_booked" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="&lt;b&gt;BOOKED&lt;/b&gt;&lt;br&gt;&lt;i&gt;BookedState&lt;/i&gt;" vertex="1">
+          <mxGeometry height="56" width="170" x="130" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="a_checked" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="&lt;b&gt;CHECKED_IN&lt;/b&gt;&lt;br&gt;&lt;i&gt;CheckedInState&lt;/i&gt;" vertex="1">
+          <mxGeometry height="56" width="170" x="470" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="a_prog" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="&lt;b&gt;IN_PROGRESS&lt;/b&gt;&lt;br&gt;&lt;i&gt;InProgressState&lt;/i&gt;" vertex="1">
+          <mxGeometry height="56" width="170" x="810" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="a_done" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="&lt;b&gt;COMPLETED&lt;/b&gt;&lt;br&gt;&lt;i&gt;CompletedState&lt;/i&gt;" vertex="1">
+          <mxGeometry height="56" width="170" x="1150" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="a_cancel" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="&lt;b&gt;CANCELLED&lt;/b&gt;&lt;br&gt;&lt;i&gt;CancelledState&lt;/i&gt;" vertex="1">
+          <mxGeometry height="56" width="170" x="130" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="a_noshow" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="&lt;b&gt;NO_SHOW&lt;/b&gt;&lt;br&gt;&lt;i&gt;NoShowState&lt;/i&gt;" vertex="1">
+          <mxGeometry height="56" width="170" x="470" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="a_f1" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="1220" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="a_f2" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="340" y="413" as="geometry" />
+        </mxCell>
+        <mxCell id="a_f3" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="680" y="413" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="a_init" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" target="a_booked" value="Receptionist books&lt;br&gt;an appointment">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-42" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="a_booked" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="a_checked" value="Patient checks in&lt;br&gt;(on the day)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="a_checked" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="a_prog" value="Consultation starts">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="a_prog" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="a_done" value="Doctor completes&lt;br&gt;the consultation">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="a_booked" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_cancel" value="Appointment cancelled">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="32" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="a_booked" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="a_noshow" value="Patient didn&amp;#x27;t show up">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-10" y="-12" as="offset" />
+            <Array as="points">
+              <mxPoint x="390" y="263" />
+              <mxPoint x="390" y="428" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="a_checked" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_noshow" value="Patient called&lt;br&gt;but didn&amp;#x27;t come">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="78" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="a_done" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_f1" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="a_cancel" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="a_f2" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="a_noshow" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="a_f3" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_init" parent="1" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="672" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="p_pend" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="&lt;b&gt;PENDING&lt;/b&gt;" vertex="1">
+          <mxGeometry height="56" width="170" x="600" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="p_part" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="&lt;b&gt;PARTIALLY_DISPENSED&lt;/b&gt;" vertex="1">
+          <mxGeometry height="56" width="200" x="860" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="p_disp" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="&lt;b&gt;DISPENSED&lt;/b&gt;" vertex="1">
+          <mxGeometry height="56" width="170" x="1150" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="p_rej" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="&lt;b&gt;REJECTED&lt;/b&gt;" vertex="1">
+          <mxGeometry height="56" width="170" x="875" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="p_f1" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="1320" y="743" as="geometry" />
+        </mxCell>
+        <mxCell id="p_f2" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="1090" y="1023" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="p_init" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p_pend" value="Doctor sends the prescription">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="p_pend" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p_disp" value="All medicine given">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="p_pend" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p_part" value="Some medicine out of stock">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="30" y="-12" as="offset" />
+            <Array as="points">
+              <mxPoint x="727" y="908" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="p_part" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;align=left;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="p_disp" value="Remaining medicine given">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="35" y="-60" as="offset" />
+            <Array as="points">
+              <mxPoint x="1235" y="908" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e22" edge="1" parent="1" source="p_part" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.2;exitY=0;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" target="p_part" value="Still not enough stock">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+            <Array as="points">
+              <mxPoint x="900" y="846" />
+              <mxPoint x="1020" y="846" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e23" edge="1" parent="1" source="p_pend" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p_rej" value="Pharmacist rejects it">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+            <Array as="points">
+              <mxPoint x="642" y="1038" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e24" edge="1" parent="1" source="p_part" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p_rej" value="Pharmacist rejects it">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="30" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e25" edge="1" parent="1" source="p_disp" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p_f1" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e26" edge="1" parent="1" source="p_rej" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p_f2" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i_init" parent="1" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="75" y="1288" as="geometry" />
+        </mxCell>
+        <mxCell id="i_unpaid" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="&lt;b&gt;UNPAID&lt;/b&gt;&lt;br&gt;&lt;i&gt;UnpaidState&lt;/i&gt;" vertex="1">
+          <mxGeometry height="56" width="170" x="150" y="1273" as="geometry" />
+        </mxCell>
+        <mxCell id="i_part" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="&lt;b&gt;PARTIALLY_PAID&lt;/b&gt;&lt;br&gt;&lt;i&gt;PartiallyPaidState&lt;/i&gt;" vertex="1">
+          <mxGeometry height="56" width="170" x="450" y="1420" as="geometry" />
+        </mxCell>
+        <mxCell id="i_paid" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="&lt;b&gt;PAID&lt;/b&gt;&lt;br&gt;&lt;i&gt;PaidState&lt;/i&gt;" vertex="1">
+          <mxGeometry height="56" width="170" x="760" y="1273" as="geometry" />
+        </mxCell>
+        <mxCell id="i_f" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="1000" y="1286" as="geometry" />
+        </mxCell>
+        <mxCell id="e29" edge="1" parent="1" source="i_init" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="i_unpaid" value="Accountant generates&lt;br&gt;the invoice">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-44" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e30" edge="1" parent="1" source="i_unpaid" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="i_paid" value="Full amount paid">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e31" edge="1" parent="1" source="i_unpaid" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="i_part" value="Part of the amount paid">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="-12" as="offset" />
+            <Array as="points">
+              <mxPoint x="235" y="1448" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e32" edge="1" parent="1" source="i_part" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;align=left;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="i_paid" value="Remaining balance paid">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="-50" as="offset" />
+            <Array as="points">
+              <mxPoint x="845" y="1448" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e33" edge="1" parent="1" source="i_part" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" target="i_part" value="Another partial payment">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="14" as="offset" />
+            <Array as="points">
+              <mxPoint x="492" y="1508" />
+              <mxPoint x="578" y="1508" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e34" edge="1" parent="1" source="i_paid" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="i_paid" value="Further payment refused">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+            <Array as="points">
+              <mxPoint x="802" y="1240" />
+              <mxPoint x="888" y="1240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e35" edge="1" parent="1" source="i_paid" style="edgeStyle=none;html=1;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="i_f" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

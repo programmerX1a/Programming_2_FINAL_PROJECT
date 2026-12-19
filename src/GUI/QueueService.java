@@ -6,8 +6,8 @@ import modules.Priority;
 import modules.QueueEntry;
 
 public interface QueueService {
-    ArrayList<Appointment> getCheckInCandidates();   // today's BOOKED appointments
-    ArrayList<QueueEntry> getWaiting();              // in calling order
+    ArrayList<Appointment> getCheckInCandidates();   
+    ArrayList<QueueEntry> getWaiting();              
     ArrayList<QueueEntry> getCalled();
     ArrayList<Appointment> getInProgress();
 

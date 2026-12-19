@@ -7,13 +7,13 @@ import modules.Prescription;
 public interface PharmacyService {
     // storage
     ArrayList<Medicine> getMedicines();
-    Medicine addMedicine(Integer id, String name, double unitPrice, int quantity);   // id == null → auto
-    void updateMedicine(Medicine m, Integer id, String name, double unitPrice, int quantity);   // id == null → keep
+    Medicine addMedicine(Integer id, String name, double unitPrice, int quantity);   
+    void updateMedicine(Medicine m, Integer id, String name, double unitPrice, int quantity);   
     void removeMedicine(Medicine m);
     ArrayList<Medicine> searchMedicines(String text);
 
-    // prescriptions
+    
     ArrayList<Prescription> getPrescriptions();
-    String dispense(Prescription p);     // returns a summary of what was given
+    String dispense(Prescription p);     
     void reject(Prescription p);
 }

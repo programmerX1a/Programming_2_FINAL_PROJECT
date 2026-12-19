@@ -19,7 +19,6 @@ public class UserServiceProxy implements UserService {
         session.can(Permissions.MANAGE_USERS);
     }
 
-    // even viewing users needs MANAGE_USERS, because the table shows passwords
     @Override public ArrayList<User> getAll()              { require(); return real.getAll(); }
     @Override public ArrayList<User> search(String text)   { require(); return real.search(text); }
 

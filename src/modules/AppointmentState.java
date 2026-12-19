@@ -13,7 +13,7 @@ public abstract class AppointmentState {
         throw new IllegalStateException("Cannot " + action + " a " + getStatus() + " appointment");
     }
 
-    // rebuilds the right state when loading from the file
+    
     public static AppointmentState fromStatus(AppointmentStatus status) {
         switch (status) {
             case BOOKED:      return new BookedState();

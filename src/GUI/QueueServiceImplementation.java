@@ -20,7 +20,6 @@ public class QueueServiceImplementation implements QueueService {
         this.appointments = appointments;
 
         for (QueueEntry e : new QueueAdapter(appointments.getAll()).getEntities(FILE)) {
-            // ignore stale entries: the appointment must still be CHECKED_IN, and from today
             if (e.getAppointment().getStatus() != AppointmentStatus.CHECKED_IN) continue;
             if (!e.getCheckInTime().toLocalDate().equals(LocalDate.now())) continue;
 
@@ -29,7 +28,6 @@ public class QueueServiceImplementation implements QueueService {
         }
     }
 
-    // ───── lists for the screen ─────
 
     @Override
     public ArrayList<Appointment> getCheckInCandidates() {
@@ -44,7 +42,7 @@ public class QueueServiceImplementation implements QueueService {
     @Override
     public ArrayList<QueueEntry> getWaiting() {
         ArrayList<QueueEntry> view = new ArrayList<>(waiting);
-        view.sort(waiting.comparator());     // iterating a PriorityQueue is NOT sorted, so sort a copy
+        view.sort(waiting.comparator());     
         return view;
     }
 
@@ -61,7 +59,6 @@ public class QueueServiceImplementation implements QueueService {
         return result;
     }
 
-    // ───── actions ─────
 
     @Override
     public QueueEntry checkIn(Appointment a, Priority priority) {
@@ -70,7 +67,7 @@ public class QueueServiceImplementation implements QueueService {
         if (!a.getDate().equals(LocalDate.now()))
             throw new IllegalArgumentException("Only today's appointments can be checked in");
 
-        appointments.checkIn(a);                         // State: BOOKED → CHECKED_IN (or throws)
+        appointments.checkIn(a);                         
 
         QueueEntry entry = new QueueEntry(nextToken(), a, priority, LocalDateTime.now(), false);
         waiting.add(entry);
@@ -80,7 +77,7 @@ public class QueueServiceImplementation implements QueueService {
 
     @Override
     public QueueEntry callNext() {
-        QueueEntry next = waiting.poll();                // most urgent first
+        QueueEntry next = waiting.poll();               
         if (next == null) throw new IllegalArgumentException("No patients waiting");
         next.setCalled(true);
         called.add(next);
@@ -91,7 +88,7 @@ public class QueueServiceImplementation implements QueueService {
     @Override
     public void start(QueueEntry entry) {
         requireCalled(entry);
-        appointments.start(entry.getAppointment());      // State: CHECKED_IN → IN_PROGRESS
+        appointments.start(entry.getAppointment());      
         called.remove(entry);
         save();
     }
@@ -99,7 +96,7 @@ public class QueueServiceImplementation implements QueueService {
     @Override
     public void noShow(QueueEntry entry) {
         requireCalled(entry);
-        appointments.noShow(entry.getAppointment());     // State: CHECKED_IN → NO_SHOW
+        appointments.noShow(entry.getAppointment());     
         called.remove(entry);
         save();
     }

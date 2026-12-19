@@ -15,18 +15,15 @@ import javafx.stage.Stage;
 import modules.*;
 import programming_2_final_project.SceneNavigator;
 
-// Shows the activity recorded in the Session (read-only)
 public class ReportsController implements Initializable {
 
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
-    // ───────────── sidebar ─────────────
     @FXML private Button overview, patients, doctors, appointments, patients_queue,
                          consultations, pharmacy, billing, reports, users, logout;
     @FXML private Label user_display;
     @FXML private Label role_display;
 
-    // ───────────── activity log ─────────────
     @FXML private Label logs_title;
     @FXML private TableView<Log> logs_table;
     @FXML private TableColumn<Log, String> log_time_col;
@@ -34,7 +31,6 @@ public class ReportsController implements Initializable {
 
     private Session session;
 
-    // ═════════════ setup ═════════════
 
     public void init(Session session) {
         this.session = session;
@@ -58,7 +54,6 @@ public class ReportsController implements Initializable {
         return (Stage) ((Node) e.getSource()).getScene().getWindow();
     }
 
-    // ═════════════ sidebar navigation ═════════════
 
     @FXML
     public void switch_overview(ActionEvent e) {

@@ -17,13 +17,11 @@ import programming_2_final_project.SceneNavigator;
 
 public class PharmacyController implements Initializable {
 
-    // ───────────── sidebar ─────────────
     @FXML private Button overview, patients, doctors, appointments, patients_queue,
                          consultations, pharmacy, billing, reports, users, logout;
     @FXML private Label user_display;
     @FXML private Label role_display;
 
-    // ───────────── storage tab ─────────────
     @FXML private TableView<Medicine> medicines_list;
     @FXML private TableColumn<Medicine, String> med_id_col;
     @FXML private TableColumn<Medicine, String> med_name_col;
@@ -31,7 +29,6 @@ public class PharmacyController implements Initializable {
     @FXML private TableColumn<Medicine, String> med_quantity_col;
     @FXML private TextField med_id, med_name, med_price, med_quantity, med_search;
 
-    // ───────────── prescriptions tab ─────────────
     @FXML private TableView<Prescription> prescriptions_list;
     @FXML private TableColumn<Prescription, String> rx_id_col;
     @FXML private TableColumn<Prescription, String> rx_patient_col;
@@ -52,7 +49,6 @@ public class PharmacyController implements Initializable {
     private Session session;
     private PharmacyService pharmacyService;
 
-    // ═════════════ setup ═════════════
 
     public void init(Session session) {
         this.session = session;
@@ -60,7 +56,6 @@ public class PharmacyController implements Initializable {
         role_display.setText(session.getUser().getRole().getRole());
 
         try {
-            // prescriptions point to appointments, which need patients and doctors
             PatientService patientService = new PatientServiceProxy(new PatientServiceImplementation(), session);
             DoctorService doctorService = new DoctorProxyService(new DoctorImplementationService(), session);
             AppointmentService appointmentService =
@@ -78,7 +73,6 @@ public class PharmacyController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // storage table
         med_id_col.setCellValueFactory(c -> new SimpleStringProperty(String.valueOf(c.getValue().getID())));
         med_name_col.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getName()));
         med_price_col.setCellValueFactory(c -> new SimpleStringProperty(String.format("%.2f", c.getValue().getUnitPrice())));
@@ -95,14 +89,12 @@ public class PharmacyController implements Initializable {
             }
         });
 
-        // live search
         med_search.textProperty().addListener((obs, old, text) -> {
             if (pharmacyService == null) return;
             if (text.isBlank()) medicines_list.setItems(medicines_array);
             else medicines_list.setItems(FXCollections.observableArrayList(pharmacyService.searchMedicines(text)));
         });
 
-        // prescriptions table
         rx_id_col.setCellValueFactory(c -> new SimpleStringProperty(String.valueOf(c.getValue().getID())));
         rx_patient_col.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getAppointment().getPatient().getName()));
         rx_doctor_col.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getAppointment().getDoctor().getName()));
@@ -110,7 +102,6 @@ public class PharmacyController implements Initializable {
         rx_status_col.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getStatus().name()));
         prescriptions_list.setPlaceholder(new Label("No prescriptions yet"));
 
-        // items of the selected prescription
         item_medicine_col.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getMedicine().getName()));
         item_quantity_col.setCellValueFactory(c -> new SimpleStringProperty(String.valueOf(c.getValue().getQuantity())));
         item_dispensed_col.setCellValueFactory(c -> new SimpleStringProperty(String.valueOf(c.getValue().getDispensed())));
@@ -124,7 +115,6 @@ public class PharmacyController implements Initializable {
         });
     }
 
-    // ═════════════ storage actions ═════════════
 
     @FXML
     private void addMedicine() {
@@ -166,7 +156,7 @@ public class PharmacyController implements Initializable {
             confirm.setHeaderText(null);
             if (confirm.showAndWait().orElse(ButtonType.NO) != ButtonType.YES) return;
 
-            pharmacyService.removeMedicine(m);         // blocked if a pending prescription needs it
+            pharmacyService.removeMedicine(m);        
             medicines_array.remove(m);
             clearMedicineForm();
             error.setText("Medicine removed");
@@ -175,7 +165,6 @@ public class PharmacyController implements Initializable {
         }
     }
 
-    // ═════════════ prescription actions ═════════════
 
     @FXML
     private void dispense() {
@@ -210,7 +199,6 @@ public class PharmacyController implements Initializable {
         }
     }
 
-    // ═════════════ helpers ═════════════
 
     private double readPrice() {
         if (med_price.getText().isBlank()) throw new IllegalArgumentException("Price is required");
@@ -223,7 +211,7 @@ public class PharmacyController implements Initializable {
     }
     private Integer readId() {
     String text = med_id.getText().trim();
-    return text.isEmpty() ? null : Integer.parseInt(text);   // empty → null → auto ID
+    return text.isEmpty() ? null : Integer.parseInt(text);   
     }
 
     private void clearMedicineForm() {
@@ -236,7 +224,6 @@ public class PharmacyController implements Initializable {
     }
     
 
-    // ═════════════ sidebar navigation ═════════════
 
     @FXML public void switch_overview(ActionEvent e)      { DashboardController c = SceneNavigator.switchTo(stageOf(e), "Dashboard"); c.init(session); }
     @FXML public void switch_patients(ActionEvent e)      { PatientsController c = SceneNavigator.switchTo(stageOf(e), "Patients"); c.init(session); }

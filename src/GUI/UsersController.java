@@ -17,13 +17,11 @@ import programming_2_final_project.SceneNavigator;
 
 public class UsersController implements Initializable {
 
-    // ───────────── sidebar ─────────────
     @FXML private Button overview, patients, doctors, appointments, patients_queue,
                          consultations, pharmacy, billing, reports, users, logout;
     @FXML private Label user_display;
     @FXML private Label role_display;
 
-    // ───────────── form + table ─────────────
     @FXML private TextField username;
     @FXML private TextField password;
     @FXML private ComboBox<String> role_box;
@@ -38,7 +36,6 @@ public class UsersController implements Initializable {
     private Session session;
     private UserService userService;
 
-    // ═════════════ setup ═════════════
 
     public void init(Session session) {
         this.session = session;
@@ -47,7 +44,7 @@ public class UsersController implements Initializable {
 
         try {
             userService = new UserServiceProxy(new UserServiceImplementation(session), session);
-            users_array.setAll(userService.getAll());       // the proxy blocks non-admins here
+            users_array.setAll(userService.getAll());       
         } catch (UnauthorizedAccessException | IllegalStateException exc) {
             error.setText(exc.getMessage());
         }
@@ -55,7 +52,7 @@ public class UsersController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        role_box.getItems().setAll(Role.NAMES);            // only the five roles can be chosen
+        role_box.getItems().setAll(Role.NAMES);           
 
         name_col.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getName()));
         password_col.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getPassword()));
@@ -82,7 +79,6 @@ public class UsersController implements Initializable {
         });
     }
 
-    // ═════════════ actions ═════════════
 
     @FXML
     private void add() {
@@ -128,7 +124,6 @@ public class UsersController implements Initializable {
         }
     }
 
-    // ═════════════ helpers ═════════════
 
     private void clearForm() {
         username.clear();
@@ -141,7 +136,6 @@ public class UsersController implements Initializable {
         return (Stage) ((Node) e.getSource()).getScene().getWindow();
     }
 
-    // ═════════════ sidebar navigation ═════════════
 
     @FXML public void switch_overview(ActionEvent e)      { DashboardController c = SceneNavigator.switchTo(stageOf(e), "Dashboard"); c.init(session); }
     @FXML public void switch_patients(ActionEvent e)      { PatientsController c = SceneNavigator.switchTo(stageOf(e), "Patients"); c.init(session); }

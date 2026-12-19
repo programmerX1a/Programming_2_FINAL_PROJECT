@@ -6,8 +6,8 @@ public class PartiallyPaidState implements InvoiceState {
     public double pay(Invoice invoice, double amount) {
         double taken = invoice.takePayment(amount);
         if (invoice.getBalance() == 0) {
-            invoice.setState(new PaidState());               // settled
-        }                                                    // otherwise stays PARTIALLY_PAID
+            invoice.setState(new PaidState());               
+        }                                                    
         return taken;
     }
 
