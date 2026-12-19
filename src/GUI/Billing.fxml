@@ -1,38 +1,252 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<StackPane prefHeight="800.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GUI.BillingController">
+<StackPane prefHeight="800.0" prefWidth="1180.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GUI.BillingController">
    <children>
-      <BorderPane prefHeight="712.0" prefWidth="803.0">
+      <BorderPane prefHeight="800.0" prefWidth="1180.0">
          <left>
-            <VBox alignment="TOP_CENTER" spacing="40.0" style="-fx-background-color: #153148;" BorderPane.alignment="CENTER">
+            <VBox alignment="TOP_CENTER" spacing="28.0" style="-fx-background-color: #153148;" BorderPane.alignment="CENTER">
+               <padding>
+                  <Insets top="20.0" />
+               </padding>
                <children>
-                  <Button id="overview" fx:id="overview4" mnemonicParsing="false" onAction="#switch_overview" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Overview" textFill="WHITE" />
-                  <Button id="patients" fx:id="patients" mnemonicParsing="false" onAction="#switch_patients" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Patients" textFill="WHITE" />
-                  <Button id="doctors" fx:id="doctors" mnemonicParsing="false" onAction="#switch_doctors" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Doctors" textFill="WHITE" />
-                  <Button id="appointments" fx:id="appointments" mnemonicParsing="false" onAction="#switch_appointments" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Appointments" textFill="WHITE" />
-                  <Button id="patients_queue" fx:id="patients_queue" mnemonicParsing="false" onAction="#switch_patientsQueue" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Patients Queue" textFill="WHITE" />
-                  <Button id="consultations" fx:id="consultations" mnemonicParsing="false" onAction="#switch_consultations" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Consultations" textFill="WHITE" />
-                  <Button id="pharmacy" fx:id="pharmacy" mnemonicParsing="false" onAction="#switch_pharmacy" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Pharmacy" textFill="WHITE" />
-                  <Button id="billing" fx:id="billing" mnemonicParsing="false" onAction="#switch_billing" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Billing" textFill="WHITE" />
-                  <Button id="reports" fx:id="reports" mnemonicParsing="false" onAction="#switch_reports" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Reports" textFill="WHITE" />
-                  <Button id="users" fx:id="users" mnemonicParsing="false" onAction="#switch_users" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Users" textFill="WHITE" />
-                  <Pane maxHeight="1.7976931348623157E308" prefHeight="132.0" prefWidth="152.0" style="-fx-background-color: #193f5e;">
+                  <Button id="overview" fx:id="overview" mnemonicParsing="false" onAction="#switch_overview" prefHeight="28.0" prefWidth="120.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Overview" textFill="WHITE" />
+                  <Button id="patients" fx:id="patients" mnemonicParsing="false" onAction="#switch_patients" prefHeight="28.0" prefWidth="120.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Patients" textFill="WHITE" />
+                  <Button id="doctors" fx:id="doctors" mnemonicParsing="false" onAction="#switch_doctors" prefHeight="28.0" prefWidth="120.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Doctors" textFill="WHITE" />
+                  <Button id="appointments" fx:id="appointments" mnemonicParsing="false" onAction="#switch_appointments" prefHeight="28.0" prefWidth="120.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Appointments" textFill="WHITE" />
+                  <Button id="patients_queue" fx:id="patients_queue" mnemonicParsing="false" onAction="#switch_patientsQueue" prefHeight="28.0" prefWidth="120.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Patients Queue" textFill="WHITE" />
+                  <Button id="consultations" fx:id="consultations" mnemonicParsing="false" onAction="#switch_consultations" prefHeight="28.0" prefWidth="120.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Consultations" textFill="WHITE" />
+                  <Button id="pharmacy" fx:id="pharmacy" mnemonicParsing="false" onAction="#switch_pharmacy" prefHeight="28.0" prefWidth="120.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Pharmacy" textFill="WHITE" />
+                  <Button id="billing" fx:id="billing" mnemonicParsing="false" onAction="#switch_billing" prefHeight="28.0" prefWidth="120.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Billing" textFill="WHITE" />
+                  <Button id="reports" fx:id="reports" mnemonicParsing="false" onAction="#switch_reports" prefHeight="28.0" prefWidth="120.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Reports" textFill="WHITE" />
+                  <Button id="users" fx:id="users" mnemonicParsing="false" onAction="#switch_users" prefHeight="28.0" prefWidth="120.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Users" textFill="WHITE" />
+                  <Region VBox.vgrow="ALWAYS" />
+                  <Pane prefHeight="132.0" prefWidth="152.0" style="-fx-background-color: #193f5e;">
                      <children>
                         <Label fx:id="user_display" alignment="CENTER" layoutX="10.0" layoutY="14.0" prefHeight="42.0" prefWidth="132.0" textAlignment="CENTER" textFill="#f5f5f5" />
-                        <Label fx:id="role_display" alignment="CENTER" layoutX="10.0" layoutY="68.0" prefHeight="27.0" prefWidth="132.0" textAlignment="CENTER" textFill="#186aad" />
+                        <Label fx:id="role_display" alignment="CENTER" layoutX="10.0" layoutY="62.0" prefHeight="27.0" prefWidth="132.0" textAlignment="CENTER" textFill="#93c5fd" />
                         <Button id="logout" fx:id="logout" layoutX="24.0" layoutY="95.0" mnemonicParsing="false" onAction="#switch_login" prefHeight="25.0" prefWidth="104.0" styleClass="nav" stylesheets="@../CSS/button_hover.css" text="Logout" textFill="WHITE" />
                      </children>
                   </Pane>
                </children>
             </VBox>
          </left>
+         <center>
+            <VBox style="-fx-background-color: #f4f7fb;" BorderPane.alignment="CENTER">
+               <children>
+                  <!-- Fixed Header & Metrics (always visible when scrolling) -->
+                  <VBox spacing="6.0" style="-fx-background-color: #f4f7fb;">
+                     <padding>
+                        <Insets bottom="8.0" left="20.0" right="20.0" top="14.0" />
+                     </padding>
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="16.0">
+                           <children>
+                              <Label text="Billing &amp; Payments" textFill="#153148">
+                                 <font><Font name="System Bold" size="26.0" /></font>
+                              </Label>
+                              <Region HBox.hgrow="ALWAYS" />
+                              <VBox style="-fx-background-color: white; -fx-padding: 8 14; -fx-background-radius: 10;">
+                                 <children>
+                                    <Label text="Revenue Collected" textFill="#64748b" />
+                                    <Label fx:id="total_revenue_label" text="EGP 0.00" textFill="#15803d">
+                                       <font><Font name="System Bold" size="16.0" /></font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                              <VBox style="-fx-background-color: white; -fx-padding: 8 14; -fx-background-radius: 10;">
+                                 <children>
+                                    <Label text="Outstanding Balance" textFill="#64748b" />
+                                    <Label fx:id="total_outstanding_label" text="EGP 0.00" textFill="#b91c1c">
+                                       <font><Font name="System Bold" size="16.0" /></font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                              <VBox style="-fx-background-color: white; -fx-padding: 8 14; -fx-background-radius: 10;">
+                                 <children>
+                                    <Label text="Open Invoices" textFill="#64748b" />
+                                    <Label fx:id="unpaid_count_label" text="0" textFill="#153148">
+                                       <font><Font name="System Bold" size="16.0" /></font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <Label fx:id="feedback_label" maxWidth="1.7976931348623157E308" text="" wrapText="true" />
+                     </children>
+                  </VBox>
+                  <ScrollPane fitToWidth="true" style="-fx-background: #f4f7fb; -fx-background-color: #f4f7fb;" VBox.vgrow="ALWAYS">
+                     <content>
+                        <VBox spacing="16.0" style="-fx-background-color: #f4f7fb;">
+                           <padding>
+                              <Insets bottom="20.0" left="20.0" right="20.0" top="8.0" />
+                           </padding>
+                           <children>
+
+                        <!-- Invoices Table Card -->
+                        <VBox spacing="10.0" style="-fx-background-color: white; -fx-padding: 14; -fx-background-radius: 10;">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <Label text="Invoices" textFill="#153148">
+                                       <font><Font name="System Bold" size="16.0" /></font>
+                                    </Label>
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <TextField fx:id="search_field" prefWidth="200.0" promptText="Search ID or patient..." />
+                                    <ComboBox fx:id="state_filter" prefWidth="140.0" />
+                                    <Button mnemonicParsing="false" onAction="#handleFilter" style="-fx-background-color: #153148; -fx-text-fill: white;" text="Apply" />
+                                 </children>
+                              </HBox>
+                              <TableView fx:id="invoices_table" prefHeight="190.0">
+                                 <columns>
+                                    <TableColumn fx:id="inv_id_col" prefWidth="140.0" text="Invoice ID" />
+                                    <TableColumn fx:id="inv_patient_col" prefWidth="220.0" text="Patient" />
+                                    <TableColumn fx:id="inv_date_col" prefWidth="120.0" text="Date" />
+                                    <TableColumn fx:id="inv_total_col" prefWidth="120.0" text="Total" />
+                                    <TableColumn fx:id="inv_balance_col" prefWidth="120.0" text="Remaining" />
+                                    <TableColumn fx:id="inv_state_col" prefWidth="140.0" text="Status" />
+                                 </columns>
+                              </TableView>
+                           </children>
+                        </VBox>
+
+                        <!-- Invoice Details + Payment Summary -->
+                        <HBox spacing="14.0">
+                           <children>
+                              <!-- Left: Selected Invoice Items -->
+                              <VBox spacing="10.0" style="-fx-background-color: white; -fx-padding: 14; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                       <children>
+                                          <VBox>
+                                             <children>
+                                                <Label fx:id="selected_invoice_title" text="No Invoice Selected" textFill="#153148">
+                                                   <font><Font name="System Bold" size="18.0" /></font>
+                                                </Label>
+                                                <Label fx:id="selected_invoice_meta" text="" textFill="#64748b" />
+                                             </children>
+                                          </VBox>
+                                          <Region HBox.hgrow="ALWAYS" />
+                                          <Label fx:id="selected_state_badge" text="-" />
+                                       </children>
+                                    </HBox>
+                                    <TableView fx:id="items_table" prefHeight="210.0">
+                                       <columns>
+                                          <TableColumn fx:id="item_desc_col" prefWidth="260.0" text="Description" />
+                                          <TableColumn fx:id="item_qty_col" prefWidth="60.0" text="Qty" />
+                                          <TableColumn fx:id="item_price_col" prefWidth="110.0" text="Unit Price" />
+                                          <TableColumn fx:id="item_amount_col" prefWidth="110.0" text="Amount" />
+                                       </columns>
+                                    </TableView>
+                                 </children>
+                              </VBox>
+
+                              <!-- Right: Payment Summary & History -->
+                              <VBox prefWidth="350.0" spacing="10.0" style="-fx-background-color: white; -fx-padding: 14; -fx-background-radius: 10;">
+                                 <children>
+                                    <Label text="Payment Summary" textFill="#153148">
+                                       <font><Font name="System Bold" size="16.0" /></font>
+                                    </Label>
+                                    <GridPane hgap="10.0" vgap="6.0">
+                                       <columnConstraints>
+                                          <ColumnConstraints hgrow="SOMETIMES" />
+                                          <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" />
+                                       </columnConstraints>
+                                       <children>
+                                          <Label text="Subtotal" textFill="#64748b" GridPane.rowIndex="0" />
+                                          <Label fx:id="subtotal_label" text="EGP 0.00" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                          <Label text="Discount" textFill="#64748b" GridPane.rowIndex="1" />
+                                          <Label fx:id="discount_label" text="EGP 0.00" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                          <Label text="Total" GridPane.rowIndex="2">
+                                             <font><Font name="System Bold" size="13.0" /></font>
+                                          </Label>
+                                          <Label fx:id="total_label" text="EGP 0.00" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                             <font><Font name="System Bold" size="13.0" /></font>
+                                          </Label>
+                                          <Label text="Paid" textFill="#64748b" GridPane.rowIndex="3" />
+                                          <Label fx:id="paid_label" text="EGP 0.00" textFill="#15803d" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                          <Label text="Remaining" textFill="#64748b" GridPane.rowIndex="4" />
+                                          <Label fx:id="remaining_label" text="EGP 0.00" textFill="#b91c1c" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                                             <font><Font name="System Bold" size="13.0" /></font>
+                                          </Label>
+                                       </children>
+                                    </GridPane>
+                                    <HBox spacing="8.0">
+                                       <children>
+                                          <TextField fx:id="payment_amount_field" promptText="Amount (EGP)" HBox.hgrow="ALWAYS" />
+                                          <ComboBox fx:id="payment_method_box" prefWidth="130.0" />
+                                       </children>
+                                    </HBox>
+                                    <TextField fx:id="payment_ref_field" promptText="Reference (last 4 digits for Card / ref # for Transfer)" />
+                                    <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleProcessPayment" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;" text="Process Payment" />
+                                    <Label text="Payment History" textFill="#153148">
+                                       <font><Font name="System Bold" size="13.0" /></font>
+                                    </Label>
+                                    <ListView fx:id="payment_history_list" prefHeight="95.0" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+
+                        <!-- Generate New Invoice Card -->
+                        <VBox spacing="10.0" style="-fx-background-color: white; -fx-padding: 14; -fx-background-radius: 10;">
+                           <children>
+                              <Label text="Generate New Invoice" textFill="#153148">
+                                 <font><Font name="System Bold" size="16.0" /></font>
+                              </Label>
+                              <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                 <children>
+                                    <TextField fx:id="new_patient_id_field" prefWidth="110.0" promptText="Patient ID" />
+                                    <ComboBox fx:id="new_item_type_box" prefWidth="140.0" />
+                                    <TextField fx:id="new_item_desc_field" prefWidth="210.0" promptText="Item description" HBox.hgrow="ALWAYS" />
+                                    <TextField fx:id="new_item_qty_field" prefWidth="65.0" promptText="Qty" />
+                                    <TextField fx:id="new_item_price_field" prefWidth="105.0" promptText="Unit price" />
+                                    <Button mnemonicParsing="false" onAction="#handleAddDraftItem" style="-fx-background-color: #0f766e; -fx-text-fill: white;" text="+ Add Item" />
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <ListView fx:id="draft_items_list" prefHeight="75.0" HBox.hgrow="ALWAYS" />
+                                    <VBox prefWidth="220.0" spacing="8.0">
+                                       <children>
+                                          <HBox spacing="6.0">
+                                             <children>
+                                                <ComboBox fx:id="discount_type_box" prefWidth="115.0" />
+                                                <TextField fx:id="discount_value_field" promptText="Value" HBox.hgrow="ALWAYS" />
+                                             </children>
+                                          </HBox>
+                                          <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleGenerateInvoice" style="-fx-background-color: #153148; -fx-text-fill: white; -fx-font-weight: bold;" text="Generate Invoice" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </content>
+            </ScrollPane>
+               </children>
+            </VBox>
+         </center>
       </BorderPane>
    </children>
 </StackPane>
