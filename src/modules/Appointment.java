@@ -9,7 +9,7 @@ public class Appointment {
     private final Doctor doctor;
     private LocalDate date;
     private LocalTime time;
-    private AppointmentState state;          // State pattern (see below)
+    private AppointmentState state;          
 
     public Appointment(int ID, Patient patient, Doctor doctor, LocalDate date, LocalTime time) {
         if (patient == null || doctor == null || date == null || time == null)
@@ -19,20 +19,19 @@ public class Appointment {
         this.doctor = doctor;
         this.date = date;
         this.time = time;
-        this.state = new BookedState();      // every new appointment starts as BOOKED
+        this.state = new BookedState();      
     }
 
-    // ── status actions: delegate to the current state (State pattern) ──
     public void checkIn()  { state.checkIn(this); }
     public void start()    { state.start(this); }
     public void complete() { state.complete(this); }
     public void cancel()   { state.cancel(this); }
     public void noShow()   { state.noShow(this); }
 
-    void setState(AppointmentState s) { this.state = s; }   // used by the state classes
+    void setState(AppointmentState s) { this.state = s; }   
     public AppointmentStatus getStatus() { return state.getStatus(); }
 
-    public boolean isActive() {              // still occupies the time slot?
+    public boolean isActive() {              
         AppointmentStatus s = getStatus();
         return s != AppointmentStatus.CANCELLED && s != AppointmentStatus.NO_SHOW;
     }

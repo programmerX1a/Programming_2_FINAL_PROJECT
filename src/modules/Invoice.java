@@ -12,7 +12,7 @@ public class Invoice implements BillItem {
     private final double discountPercent;
     private final double taxPercent;
     private double paidAmount;
-    private InvoiceState state;                              // State pattern
+    private InvoiceState state;                              
 
     public Invoice(int ID, Appointment appointment, LocalDate date, List<? extends BillItem> items,
                    double discountPercent, double taxPercent, double paidAmount) {
@@ -34,10 +34,9 @@ public class Invoice implements BillItem {
         this.discountPercent = discountPercent;
         this.taxPercent = taxPercent;
         this.paidAmount = Math.min(round2(paidAmount), round2(getFinalTotal()));
-        this.state = initialState();                         // e.g. when loading from the file
+        this.state = initialState();                         
     }
 
-    // ── Composite: the invoice's total is the sum of its items ──
     @Override
     public double getTotal() {
         double sum = 0;
@@ -60,7 +59,6 @@ public class Invoice implements BillItem {
         return sb.toString();
     }
 
-    // ── Decorators: wrap the invoice with the adjustments that apply (tax last) ──
     public BillItem finalBill() {
         BillItem bill = this;
         if (discountPercent > 0) bill = new DiscountDecorator(bill, discountPercent);
@@ -72,7 +70,6 @@ public class Invoice implements BillItem {
         return finalBill().getTotal();
     }
 
-    // ── Payment: the current state decides what happens ──
     public double pay(double amount) {
         return state.pay(this, amount);
     }
@@ -85,11 +82,10 @@ public class Invoice implements BillItem {
         return Math.max(0, round2(round2(getFinalTotal()) - paidAmount));
     }
 
-    // used only by the state classes (same package)
     double takePayment(double amount) {
         if (amount <= 0)
             throw new IllegalArgumentException("Payment must be a positive amount");
-        double taken = Math.min(round2(amount), getBalance());   // never more than what is owed
+        double taken = Math.min(round2(amount), getBalance());   
         paidAmount = round2(paidAmount + taken);
         return taken;
     }
@@ -99,7 +95,7 @@ public class Invoice implements BillItem {
     }
 
     private InvoiceState initialState() {
-        if (getBalance() == 0) return new PaidState();          // fully paid (or nothing to pay)
+        if (getBalance() == 0) return new PaidState();         
         if (paidAmount <= 0)   return new UnpaidState();
         return new PartiallyPaidState();
     }
@@ -108,7 +104,6 @@ public class Invoice implements BillItem {
         return Math.round(value * 100.0) / 100.0;
     }
 
-    // ── getters ──
 
     public int getID() {
         return ID;

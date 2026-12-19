@@ -62,7 +62,6 @@ public class PatientsQueueController implements Initializable {
     private QueueService queueService;
     private Timeline autoRefresh;
 
-    // ═════════════ setup ═════════════
 
     public void init(Session session) {
         this.session = session;
@@ -70,21 +69,19 @@ public class PatientsQueueController implements Initializable {
         role_display.setText(session.getUser().getRole().getRole());
 
         try {
-            // patients and doctors are needed to load the appointments
             PatientService patientService = new PatientServiceProxy(new PatientServiceImplementation(), session);
             DoctorService doctorService = new DoctorProxyService(new DoctorImplementationService(), session);
             AppointmentService appointmentService =
                     new AppointmentServiceImplementation(patientService.getAll(), doctorService.getAllDoctors());
 
             queueService = new QueueServiceProxy(new QueueServiceImplementation(appointmentService), session);
-        } catch (IllegalStateException exc) {          // missing or broken data file
+        } catch (IllegalStateException exc) {          
             error.setText(exc.getMessage());
             return;
         }
 
         refresh();
 
-        // every 30 s: complete finished consultations and update the waiting times
         autoRefresh = new Timeline(new KeyFrame(javafx.util.Duration.seconds(5), ev -> refresh()));
         autoRefresh.setCycleCount(Timeline.INDEFINITE);
         autoRefresh.play();
@@ -120,7 +117,6 @@ public class PatientsQueueController implements Initializable {
         progress_list.setPlaceholder(new Label("No consultations in progress"));
     }
 
-    // ═════════════ actions ═════════════
 
     @FXML
     private void checkIn() {
@@ -178,7 +174,6 @@ public class PatientsQueueController implements Initializable {
         }
     }
 
-    // ═════════════ helpers ═════════════
 
     private void refresh() {
         try {
@@ -192,11 +187,10 @@ public class PatientsQueueController implements Initializable {
     }
 
     private Stage stageOf(ActionEvent e) {
-        if (autoRefresh != null) autoRefresh.stop();       // stop the timer when leaving this page
+        if (autoRefresh != null) autoRefresh.stop();       
         return (Stage) ((Node) e.getSource()).getScene().getWindow();
     }
 
-    // ═════════════ sidebar navigation ═════════════
 
     @FXML public void switch_overview(ActionEvent e)      { DashboardController c = SceneNavigator.switchTo(stageOf(e), "Dashboard"); c.init(session); }
     @FXML public void switch_patients(ActionEvent e)      { PatientsController c = SceneNavigator.switchTo(stageOf(e), "Patients"); c.init(session); }

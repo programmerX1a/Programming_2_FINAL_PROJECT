@@ -2,9 +2,9 @@ package modules;
 
 public class PrescriptionItem {
     private final Medicine medicine;
-    private final int quantity;          // prescribed
-    private int dispensed;               // given so far
-    private final String instructions;   // e.g. "1 tablet twice a day for 5 days"
+    private final int quantity;         
+    private int dispensed;              
+    private final String instructions;  
 
     public PrescriptionItem(Medicine medicine, int quantity, int dispensed, String instructions) {
         if (medicine == null) throw new IllegalArgumentException("Medicine is required");

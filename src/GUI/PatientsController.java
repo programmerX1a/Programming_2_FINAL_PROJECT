@@ -72,7 +72,6 @@ public class PatientsController implements Initializable {
 
     
 
-    // user box at the bottom
     @FXML private Label user_display;
     @FXML private Label role_display;
     private ObservableList<Patient> patients_array=FXCollections.observableArrayList(); 
@@ -192,7 +191,7 @@ public class PatientsController implements Initializable {
                 .setEmergencyContact(emergency_contact.getText().trim())
                 .setAge(age_).build();
 
-        patientService.add(p);          // proxy: checks REGISTER_PATIENTS → real: duplicate check + save
+        patientService.add(p);          
         patients_array.add(p);
         error.setText("");
     }
@@ -207,8 +206,8 @@ public class PatientsController implements Initializable {
     public void remove(ActionEvent e){
         try{
             Patient p=patients_list.getSelectionModel().getSelectedItem();
-            patientService.deactivate(p);   // proxy: checks UPDATE_PATIENTS → real: deactivate + save
-            patients_list.refresh();        // status column updates
+            patientService.deactivate(p);   
+            patients_list.refresh();        
             error.setText("");
         }
         catch(UnauthorizedAccessException | IllegalArgumentException | IllegalStateException exc){
@@ -252,7 +251,7 @@ public class PatientsController implements Initializable {
                     .setEmergencyContact(emergency_contact.getText().trim())
                     .setAge(age_).build();
 
-            patientService.update(old, updated);   // proxy: checks UPDATE_PATIENTS → real: deactivated/duplicate checks + save
+            patientService.update(old, updated);   
             patients_array.set(patients_array.indexOf(old), updated);
             error.setText("");
         }

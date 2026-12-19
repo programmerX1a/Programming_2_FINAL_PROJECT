@@ -9,7 +9,7 @@ import modules.*;
 public class UserServiceImplementation implements UserService {
     private static final String FILE = "users.txt";
     private final ArrayList<User> users;
-    private final Session session;                 // to know who is logged in
+    private final Session session;                 
 
     public UserServiceImplementation(Session session) {
         this.session = session;
@@ -35,8 +35,8 @@ public class UserServiceImplementation implements UserService {
         checkText(password, "Password");
         checkUniqueName(name, null);
 
-        User u = new User(name.trim(), password, Role.byName(roleName));   // byName rejects unknown roles
-        u.setPassword(password);                                             // runs the password rule
+        User u = new User(name.trim(), password, Role.byName(roleName));   
+        u.setPassword(password);                                             
         users.add(u);
         save();
         return u;
@@ -70,7 +70,6 @@ public class UserServiceImplementation implements UserService {
         save();
     }
 
-    // ───── helpers ─────
 
     private void checkText(String text, String field) {
         if (text == null || text.isBlank()) throw new IllegalArgumentException(field + " cannot be empty");

@@ -19,7 +19,6 @@ public class PharmacyServiceImplementation implements PharmacyService {
         prescriptions = new PrescriptionAdapter(appointments, medicines).getEntities(PRESCRIPTIONS_FILE);
     }
 
-    // ───── storage ─────
 
     @Override
     public ArrayList<Medicine> getMedicines() { return medicines; }
@@ -31,18 +30,18 @@ public class PharmacyServiceImplementation implements PharmacyService {
                 throw new IllegalArgumentException(name.trim() + " already exists. Update its quantity instead");
 
         int newId;
-        if (id == null) {                                    // no ID typed → next free number
+        if (id == null) {                                    
             int maxId = 0;
             for (Medicine m : medicines) maxId = Math.max(maxId, m.getID());
             newId = maxId + 1;
-        } else {                                             // ID typed → must be positive and unused
+        } else {                                             
             if (id <= 0) throw new IllegalArgumentException("ID must be a positive number");
             for (Medicine m : medicines)
                 if (m.getID() == id) throw new IllegalArgumentException("A medicine with ID " + id + " already exists");
             newId = id;
         }
 
-        Medicine m = new Medicine(newId, name, unitPrice, quantity);   // validates name, price, quantity
+        Medicine m = new Medicine(newId, name, unitPrice, quantity);   
         medicines.add(m);
         saveMedicines();
         return m;
@@ -52,19 +51,19 @@ public class PharmacyServiceImplementation implements PharmacyService {
     public void updateMedicine(Medicine m, Integer id, String name, double unitPrice, int quantity) {
         if (m == null) throw new IllegalArgumentException("Select a medicine first");
 
-        int newId = (id == null) ? m.getID() : id;           // empty → keep the current ID
+        int newId = (id == null) ? m.getID() : id;           
 
         for (Medicine other : medicines) {
-            if (other == m) continue;                         // skip the one being edited
+            if (other == m) continue;                         
             if (other.getID() == newId)
                 throw new IllegalArgumentException("A medicine with ID " + newId + " already exists");
             if (other.getName().equalsIgnoreCase(name.trim()))
                 throw new IllegalArgumentException("Another medicine is already called " + name.trim());
         }
 
-        m.update(newId, name, unitPrice, quantity);           // same object, new values
+        m.update(newId, name, unitPrice, quantity);           
         saveMedicines();
-        savePrescriptions();                                  // items now point to the new ID in the file
+        savePrescriptions();                                  
     }
 
     @Override
@@ -102,7 +101,7 @@ public class PharmacyServiceImplementation implements PharmacyService {
         int totalGiven = 0;
 
         for (PrescriptionItem item : p.getItems()) {
-            int give = Math.min(item.remaining(), item.getMedicine().getQuantity());   // never more than stock
+            int give = Math.min(item.remaining(), item.getMedicine().getQuantity());   
             if (give > 0) {
                 item.getMedicine().removeStock(give);
                 item.addDispensed(give);
