@@ -12,6 +12,20 @@
 
 
 
+# User Roles and Permissions
+Each user has one of 5 roles and each role holds a fixed set of permissions (created in `Role.byName()`). Before any action the service proxy asks the session whether the logged-in user's role has the required permission, and if it does not an `UnauthorizedAccessException` is thrown
+| Role | Permissions |
+|---|---|
+| Admin | MANAGE_USERS, MANAGE_DEPARTMENTS, MANAGE_DOCTORS, MANAGE_STAFF, MANAGE_PERMISSIONS, MANAGE_CONFIGURATIONS, MANAGE_REPORTS |
+| Receptionist | REGISTER_PATIENTS, UPDATE_PATIENTS, MANAGE_APPOINTMENTS, MANAGE_QUEUE, VIEW_PATIENTS |
+| Doctor | VIEW_SCHEDULES, VIEW_MEDICAL_HISTORY, EXAMINE_PATIENTS, RECORD_DIAGNOSES, RECORD_NOTES, REQUEST_TESTS, PRESCRIBE_MEDICINE, COMPLETE_CONSULTATIONS |
+| Pharmacist | REVIEW_PRESCRIPTIONS, CHECK_STOCK, DISPENSE_MEDICATION, MANAGE_INVENTORY, RECORD_DISPENSING |
+| Accountant | GENERATE_INVOICES, RECORD_PAYMENTS, MANAGE_UNPAID_BALANCES, VIEW_BILLING_REPORTS |
+
+*Note: Roles do not share permissions, so for example only the Receptionist can register patients or manage the queue and only the Accountant can generate invoices or record payments*
+
+
+
 # Design Patterns
 The system uses 8 design patterns. The table below summarizes them and the sections after it explain what drove each one
 | Pattern | Type | Main Classes | Used For |
